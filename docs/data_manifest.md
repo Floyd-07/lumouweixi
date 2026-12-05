@@ -1,0 +1,23 @@
+# STATS19 首次数据下载记录
+
+用途：读取与检查 2025 年完整年度事故表。当前为官方表的全部地区记录，尚未筛选伦敦，也未构造训练样本。
+
+来源页面：https://www.gov.uk/government/statistical-data-sets/road-safety-open-data
+
+原始文件保持下载字节不变。使用与发布前核对来源页面、数据指南中的许可及适用限制；本记录不另行授予数据权利。
+
+## dft-road-casualty-statistics-collision-2025.csv
+
+- 本地路径：`data/raw/stats19/dft-road-casualty-statistics-collision-2025.csv`
+- 下载地址：https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2025.csv
+- 检查时间（Asia/Shanghai）：2026-12-04T23:35:44.263194+08:00
+- 文件大小：19349153 bytes
+- SHA256：`e699c19bdb82e47e449b6f3381ac87631865f6a31cef118c9955ba80ca870e2b`
+
+## dft-road-casualty-statistics-road-safety-open-dataset-data-guide-2025.xlsx
+
+- 本地路径：`data/raw/stats19/dft-road-casualty-statistics-road-safety-open-dataset-data-guide-2025.xlsx`
+- 下载地址：https://assets.publishing.service.gov.uk/media/6ab2a71d997a4b2950cced58/dft-road-casualty-statistics-road-safety-open-dataset-data-guide-2025.xlsx
+- 检查时间（Asia/Shanghai）：2026-12-04T23:35:41.803642+08:00
+- 文件大小：85112 bytes
+- SHA256：`51b08606ef3dad1ae5d4c8726241b022fc8e4bbdc910ef0e5cc2fb92b054fc12`
