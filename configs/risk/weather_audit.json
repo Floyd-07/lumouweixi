@@ -1,0 +1,15 @@
+{
+  "location": {"latitude": 51.5074, "longitude": -0.1278},
+  "variables": ["temperature_2m", "precipitation", "wind_speed_10m"],
+  "single_run_dates": ["2023-01-02", "2024-01-02", "2024-03-01", "2024-04-01", "2025-01-02"],
+  "gfs_probe_dates": ["2021-01-01", "2021-04-01", "2024-04-01"],
+  "documentation": [
+    "https://open-meteo.com/en/docs/single-runs-api",
+    "https://open-meteo.com/en/docs/previous-runs-api",
+    "https://open-meteo.com/en/docs/historical-forecast-api",
+    "https://open-meteo.com/en/terms"
+  ],
+  "publication_latency_policy_verified": false,
+  "model_input_enabled": false,
+  "purpose": "Small London point probes only; not a complete spatial or annual coverage audit."
+}

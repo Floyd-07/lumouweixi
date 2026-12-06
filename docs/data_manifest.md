@@ -52,3 +52,13 @@
 2024文件在常规请求多次停滞后，使用同一官方无查询参数URL重新下载并完成逐行年份、编号和CSV完整性检查；其登记的 acquisition 为已有原件核验，HTTP响应头未保留，不声称有源站独立MD5比对。
 
 本批五年数据用于审计和回溯映射；尚未冻结最终研究年份，不将当前修订文件或2025路网视作历史预测起点已知的信息。处理报告：`docs/multiyear_collision_audit.md`。
+
+## 完整事故档案下载尝试（尚未取得）
+
+官方完整事故CSV声明1,534,937,928字节，两次传输均中断。现有`.part`为无效下载片段，不登记为原件，也未生成2016–2020年度派生文件。尝试与后续复现脚本见 `docs/collision_archive_acquisition_status.json` 和 `scripts/19_extract_earlier_collisions.py`。年度派生文件即便后续提取成功，也将与官方独立年度原件区分登记。
+
+## 天气接口覆盖抽查
+
+Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weather/probes/`，SHA256、完整请求、HTTP状态、逐变量有效数和UTC获取时间见 `docs/weather_availability_manifest.json`；解读见 `docs/weather_availability_audit.md`。
+
+保留了不可用批次的HTTP 400响应与HTTP 200但全空的响应。所有样例均未核验历史发布时间，`model_input_usable=False`。免费API限非商业用途，数据许可CC BY 4.0；署名及服务条款链接位于报告。此次为单点抽查，不是全年、全伦敦天气数据集。

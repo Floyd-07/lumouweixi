@@ -1,0 +1,31 @@
+{
+  "checked_date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "source_page": "https://www.gov.uk/government/statistical-data-sets/road-safety-open-data",
+  "url": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-1979-latest-published-year.csv",
+  "expected_bytes_from_http_header": 1534937928,
+  "completed": false,
+  "download_process_running": false,
+  "validated_earlier_extraction_years": [],
+  "currently_validated_annual_years": [2021, 2022, 2023, 2024, 2025],
+  "attempts": [
+    {
+      "method": "requests streaming HTTPS",
+      "saved_partial_bytes": 12058624,
+      "error": "ChunkedEncodingError / IncompleteRead",
+      "file": "data/raw/stats19/dft-road-casualty-statistics-collision-1979-latest-published-year.csv.part",
+      "usable": false
+    },
+    {
+      "method": "curl HTTPS, compressed transfer accepted, maximum 180 seconds",
+      "saved_partial_bytes": 16346378,
+      "error": "curl exit 56: schannel server closed abruptly (missing close_notify)",
+      "file": "data/raw/stats19/dft-road-casualty-statistics-collision-1979-latest-published-year.csv.curl.part",
+      "usable": false
+    }
+  ],
+  "range_probe": "Server returned HTTP 200 and archive beginning instead of requested byte range; no resumability confirmed.",
+  "alternative_probes": "Legacy official zip returned 404; historical S3 bucket URL returned 403; query parameters returned 404. No third-party mirror adopted.",
+  "next_step": "Acquire complete official archive, verify byte count and full CSV parse, then register SHA256 and extract derived 2016-2020 annual CSVs.",
+  "study_range_reduced": false
+}

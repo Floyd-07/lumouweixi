@@ -47,7 +47,7 @@
 
 ## 下一步
 
-先完成 `docs/01_first_data.md` 中的读取练习。2025 年官方事故表与字段字典位于 `data/raw/stats19`，来源和哈希记录在 `docs/data_manifest.md`。读懂检查结果后，再筛选伦敦并核对位置字段；道路—时间样本构造和模型训练在数据含义明确后开始。
+当前已进入真实项目的数据审计阶段，进度以 `docs/project_status.md` 为准。`docs/01_first_data.md` 保留作入门练习；现有道路单元、多年事故、边界和交通量产物的复现命令见下方。先核验更早事故与预报可得时间，再确定训练样本和时间切分。
 
 环境检查脚本中的数据是人工生成的小样例，仅用于确认工具能运行，不能用于证明项目效果。
 
@@ -117,3 +117,16 @@
 道路编号审计中，A1/A10等精确区分；种子沿唯一同编号道路保守延伸，遇分叉、记录起终交叉道路或长度预算停止。2025年1,742个计数点产生种子建议，有界走廊触及11,387个区内候选单元。尚未验证完整链路端点、方向和层高，交通量值没有填入单元；不把建议数当作暴露量覆盖率。
 
 报告：`docs/multiyear_collision_audit.md`、`docs/aadf_road_corridor_audit.md`。产物：`data/processed/collision_history_v1`、`data/processed/aadf_corridor_v1`。
+
+## 更早事故档案与历史天气
+
+```powershell
+.\.venv\Scripts\python.exe scripts/19_extract_earlier_collisions.py
+.\.venv\Scripts\python.exe scripts/20_audit_weather_availability.py
+```
+
+19下载官方完整事故档案，完整校验后才提取2016–2020派生年度CSV。本机两种方式的下载均中断，目前没有新增已验证年份。失败片段不能用于提取，现有2021–2025产物保持可用；情况见 `docs/collision_archive_acquisition_status.json`。
+
+20已完成11组伦敦中心点天气接口抽查，缓存原始响应和SHA256，并检查逐变量有效数。HTTP 200不代表有值；不同批次拼接的历史序列不代表共同预测起点已知的未来天气。完整预报批次的发布时间仍待核验，当前所有天气样例都未接入模型。
+
+报告：`docs/weather_availability_audit.md`；请求与结果清单：`docs/weather_availability_manifest.json`。离线测试覆盖缺变量、全空、未来批次、发布时间缺失和不完整窗口。

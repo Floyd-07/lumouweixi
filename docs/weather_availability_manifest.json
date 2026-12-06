@@ -1,0 +1,630 @@
+{
+  "config": {
+    "location": {
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    },
+    "variables": [
+      "temperature_2m",
+      "precipitation",
+      "wind_speed_10m"
+    ],
+    "single_run_dates": [
+      "2023-01-02",
+      "2024-01-02",
+      "2024-03-01",
+      "2024-04-01",
+      "2025-01-02"
+    ],
+    "gfs_probe_dates": [
+      "2021-01-01",
+      "2021-04-01",
+      "2024-04-01"
+    ],
+    "documentation": [
+      "https://open-meteo.com/en/docs/single-runs-api",
+      "https://open-meteo.com/en/docs/previous-runs-api",
+      "https://open-meteo.com/en/docs/historical-forecast-api",
+      "https://open-meteo.com/en/terms"
+    ],
+    "publication_latency_policy_verified": false,
+    "model_input_enabled": false,
+    "purpose": "Small London point probes only; not a complete spatial or annual coverage audit."
+  },
+  "probes": [
+    {
+      "request": {
+        "id": "single_ecmwf_2023-01-02",
+        "kind": "single_run",
+        "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "ecmwf_ifs",
+          "run": "2023-01-02T00:00",
+          "forecast_days": 2,
+          "hourly": "temperature_2m,precipitation,wind_speed_10m"
+        },
+        "variables": [
+          "temperature_2m",
+          "precipitation",
+          "wind_speed_10m"
+        ]
+      },
+      "request_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=ecmwf_ifs&run=2023-01-02T00%3A00&forecast_days=2&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m",
+      "retrieved_at_utc": "2026-12-06T14:17:42.567107+00:00",
+      "status_code": 400,
+      "bytes": 108,
+      "sha256": "5c893d273496353387bfb673782d66f75255a703e2e39b80278c1c21e1adc7d6",
+      "file": "data/raw/weather/probes/single_ecmwf_2023-01-02.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "provider_error": "The requested model run is not available. Model: ecmwf_ifs, run: 2023-01-02T00:00Z"
+    },
+    {
+      "request": {
+        "id": "single_ecmwf_2024-01-02",
+        "kind": "single_run",
+        "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "ecmwf_ifs",
+          "run": "2024-01-02T00:00",
+          "forecast_days": 2,
+          "hourly": "temperature_2m,precipitation,wind_speed_10m"
+        },
+        "variables": [
+          "temperature_2m",
+          "precipitation",
+          "wind_speed_10m"
+        ]
+      },
+      "request_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=ecmwf_ifs&run=2024-01-02T00%3A00&forecast_days=2&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m",
+      "retrieved_at_utc": "2026-12-06T14:17:43.604433+00:00",
+      "status_code": 400,
+      "bytes": 108,
+      "sha256": "6b669c8ced3831f9213d89dbce416ede271524d918f0e64a2dbcf28adfe94ed2",
+      "file": "data/raw/weather/probes/single_ecmwf_2024-01-02.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "provider_error": "The requested model run is not available. Model: ecmwf_ifs, run: 2024-01-02T00:00Z"
+    },
+    {
+      "request": {
+        "id": "single_ecmwf_2024-03-01",
+        "kind": "single_run",
+        "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "ecmwf_ifs",
+          "run": "2024-03-01T00:00",
+          "forecast_days": 2,
+          "hourly": "temperature_2m,precipitation,wind_speed_10m"
+        },
+        "variables": [
+          "temperature_2m",
+          "precipitation",
+          "wind_speed_10m"
+        ]
+      },
+      "request_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=ecmwf_ifs&run=2024-03-01T00%3A00&forecast_days=2&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m",
+      "retrieved_at_utc": "2026-12-06T14:17:45.285504+00:00",
+      "status_code": 400,
+      "bytes": 108,
+      "sha256": "f7eb5d3346e321a678716c417bc22fd1915f45fb60e6cd896d862211c873cd7c",
+      "file": "data/raw/weather/probes/single_ecmwf_2024-03-01.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "provider_error": "The requested model run is not available. Model: ecmwf_ifs, run: 2024-03-01T00:00Z"
+    },
+    {
+      "request": {
+        "id": "single_ecmwf_2024-04-01",
+        "kind": "single_run",
+        "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "ecmwf_ifs",
+          "run": "2024-04-01T00:00",
+          "forecast_days": 2,
+          "hourly": "temperature_2m,precipitation,wind_speed_10m"
+        },
+        "variables": [
+          "temperature_2m",
+          "precipitation",
+          "wind_speed_10m"
+        ]
+      },
+      "request_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=ecmwf_ifs&run=2024-04-01T00%3A00&forecast_days=2&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m",
+      "retrieved_at_utc": "2026-12-06T14:17:47.596612+00:00",
+      "status_code": 200,
+      "bytes": 1952,
+      "sha256": "3b3e06802a973eccdc64f472e222198d80c28d7c9c04ef3d81c85e50969f77d2",
+      "file": "data/raw/weather/probes/single_ecmwf_2024-04-01.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "coverage": {
+        "time_count": 48,
+        "variables": {
+          "temperature_2m": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 48,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2024-04-01T00:00:00+00:00",
+            "last_finite_utc": "2024-04-02T23:00:00+00:00",
+            "complete": true
+          },
+          "precipitation": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 47,
+            "missing_or_nonfinite_count": 1,
+            "first_finite_utc": "2024-04-01T01:00:00+00:00",
+            "last_finite_utc": "2024-04-02T23:00:00+00:00",
+            "complete": false
+          },
+          "wind_speed_10m": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 48,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2024-04-01T00:00:00+00:00",
+            "last_finite_utc": "2024-04-02T23:00:00+00:00",
+            "complete": true
+          }
+        },
+        "all_requested_variables_complete": false
+      }
+    },
+    {
+      "request": {
+        "id": "single_ecmwf_2025-01-02",
+        "kind": "single_run",
+        "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "ecmwf_ifs",
+          "run": "2025-01-02T00:00",
+          "forecast_days": 2,
+          "hourly": "temperature_2m,precipitation,wind_speed_10m"
+        },
+        "variables": [
+          "temperature_2m",
+          "precipitation",
+          "wind_speed_10m"
+        ]
+      },
+      "request_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=ecmwf_ifs&run=2025-01-02T00%3A00&forecast_days=2&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m",
+      "retrieved_at_utc": "2026-12-06T14:17:49.180595+00:00",
+      "status_code": 200,
+      "bytes": 1901,
+      "sha256": "7a33ef50154414ccfbbb4838c526c5e639f0f861b7168f1506a0b0cb39ec8c9a",
+      "file": "data/raw/weather/probes/single_ecmwf_2025-01-02.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "coverage": {
+        "time_count": 48,
+        "variables": {
+          "temperature_2m": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 48,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2025-01-02T00:00:00+00:00",
+            "last_finite_utc": "2025-01-03T23:00:00+00:00",
+            "complete": true
+          },
+          "precipitation": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 47,
+            "missing_or_nonfinite_count": 1,
+            "first_finite_utc": "2025-01-02T01:00:00+00:00",
+            "last_finite_utc": "2025-01-03T23:00:00+00:00",
+            "complete": false
+          },
+          "wind_speed_10m": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 48,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2025-01-02T00:00:00+00:00",
+            "last_finite_utc": "2025-01-03T23:00:00+00:00",
+            "complete": true
+          }
+        },
+        "all_requested_variables_complete": false
+      }
+    },
+    {
+      "request": {
+        "id": "stitched_history_gfs_2021-01-01",
+        "kind": "stitched_history",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "gfs_global",
+          "start_date": "2021-01-01",
+          "end_date": "2021-01-01",
+          "hourly": "temperature_2m,precipitation,wind_speed_10m"
+        },
+        "variables": [
+          "temperature_2m",
+          "precipitation",
+          "wind_speed_10m"
+        ]
+      },
+      "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=gfs_global&start_date=2021-01-01&end_date=2021-01-01&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m",
+      "retrieved_at_utc": "2026-12-06T14:17:50.737968+00:00",
+      "status_code": 200,
+      "bytes": 1167,
+      "sha256": "a00c179e4df1604df4bf004c0f4e1fc2f48c1671e3f9e37c594ad40e9830cc50",
+      "file": "data/raw/weather/probes/stitched_history_gfs_2021-01-01.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "coverage": {
+        "time_count": 24,
+        "variables": {
+          "temperature_2m": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 0,
+            "missing_or_nonfinite_count": 24,
+            "first_finite_utc": null,
+            "last_finite_utc": null,
+            "complete": false
+          },
+          "precipitation": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 0,
+            "missing_or_nonfinite_count": 24,
+            "first_finite_utc": null,
+            "last_finite_utc": null,
+            "complete": false
+          },
+          "wind_speed_10m": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 0,
+            "missing_or_nonfinite_count": 24,
+            "first_finite_utc": null,
+            "last_finite_utc": null,
+            "complete": false
+          }
+        },
+        "all_requested_variables_complete": false
+      }
+    },
+    {
+      "request": {
+        "id": "fixed_lead_gfs_2021-01-01",
+        "kind": "fixed_lead",
+        "endpoint": "https://previous-runs-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "gfs_global",
+          "start_date": "2021-01-01",
+          "end_date": "2021-01-01",
+          "hourly": "temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1"
+        },
+        "variables": [
+          "temperature_2m_previous_day1",
+          "precipitation_previous_day1",
+          "wind_speed_10m_previous_day1"
+        ]
+      },
+      "request_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=gfs_global&start_date=2021-01-01&end_date=2021-01-01&hourly=temperature_2m_previous_day1%2Cprecipitation_previous_day1%2Cwind_speed_10m_previous_day1",
+      "retrieved_at_utc": "2026-12-06T14:17:51.645286+00:00",
+      "status_code": 200,
+      "bytes": 1250,
+      "sha256": "400f9b1aa8a5bc79e93a8b0be4a12aeddd328d4fce685b9f1c1cc176aea1ab7b",
+      "file": "data/raw/weather/probes/fixed_lead_gfs_2021-01-01.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "coverage": {
+        "time_count": 24,
+        "variables": {
+          "temperature_2m_previous_day1": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 0,
+            "missing_or_nonfinite_count": 24,
+            "first_finite_utc": null,
+            "last_finite_utc": null,
+            "complete": false
+          },
+          "precipitation_previous_day1": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 0,
+            "missing_or_nonfinite_count": 24,
+            "first_finite_utc": null,
+            "last_finite_utc": null,
+            "complete": false
+          },
+          "wind_speed_10m_previous_day1": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 0,
+            "missing_or_nonfinite_count": 24,
+            "first_finite_utc": null,
+            "last_finite_utc": null,
+            "complete": false
+          }
+        },
+        "all_requested_variables_complete": false
+      }
+    },
+    {
+      "request": {
+        "id": "stitched_history_gfs_2021-04-01",
+        "kind": "stitched_history",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "gfs_global",
+          "start_date": "2021-04-01",
+          "end_date": "2021-04-01",
+          "hourly": "temperature_2m,precipitation,wind_speed_10m"
+        },
+        "variables": [
+          "temperature_2m",
+          "precipitation",
+          "wind_speed_10m"
+        ]
+      },
+      "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=gfs_global&start_date=2021-04-01&end_date=2021-04-01&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m",
+      "retrieved_at_utc": "2026-12-06T14:17:52.656040+00:00",
+      "status_code": 200,
+      "bytes": 1154,
+      "sha256": "cca1e6a6155fd45019081c69570af22f09f7d137205eda8f5ee2f9fcfb39ff85",
+      "file": "data/raw/weather/probes/stitched_history_gfs_2021-04-01.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "coverage": {
+        "time_count": 24,
+        "variables": {
+          "temperature_2m": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 24,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2021-04-01T00:00:00+00:00",
+            "last_finite_utc": "2021-04-01T23:00:00+00:00",
+            "complete": true
+          },
+          "precipitation": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 24,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2021-04-01T00:00:00+00:00",
+            "last_finite_utc": "2021-04-01T23:00:00+00:00",
+            "complete": true
+          },
+          "wind_speed_10m": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 24,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2021-04-01T00:00:00+00:00",
+            "last_finite_utc": "2021-04-01T23:00:00+00:00",
+            "complete": true
+          }
+        },
+        "all_requested_variables_complete": true
+      }
+    },
+    {
+      "request": {
+        "id": "fixed_lead_gfs_2021-04-01",
+        "kind": "fixed_lead",
+        "endpoint": "https://previous-runs-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "gfs_global",
+          "start_date": "2021-04-01",
+          "end_date": "2021-04-01",
+          "hourly": "temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1"
+        },
+        "variables": [
+          "temperature_2m_previous_day1",
+          "precipitation_previous_day1",
+          "wind_speed_10m_previous_day1"
+        ]
+      },
+      "request_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=gfs_global&start_date=2021-04-01&end_date=2021-04-01&hourly=temperature_2m_previous_day1%2Cprecipitation_previous_day1%2Cwind_speed_10m_previous_day1",
+      "retrieved_at_utc": "2026-12-06T14:17:53.623049+00:00",
+      "status_code": 200,
+      "bytes": 1236,
+      "sha256": "8c5946bddd583bbbebccf153af5da5b35381e8046e63f8b6c4cb302ea8984015",
+      "file": "data/raw/weather/probes/fixed_lead_gfs_2021-04-01.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "coverage": {
+        "time_count": 24,
+        "variables": {
+          "temperature_2m_previous_day1": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 24,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2021-04-01T00:00:00+00:00",
+            "last_finite_utc": "2021-04-01T23:00:00+00:00",
+            "complete": true
+          },
+          "precipitation_previous_day1": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 0,
+            "missing_or_nonfinite_count": 24,
+            "first_finite_utc": null,
+            "last_finite_utc": null,
+            "complete": false
+          },
+          "wind_speed_10m_previous_day1": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 0,
+            "missing_or_nonfinite_count": 24,
+            "first_finite_utc": null,
+            "last_finite_utc": null,
+            "complete": false
+          }
+        },
+        "all_requested_variables_complete": false
+      }
+    },
+    {
+      "request": {
+        "id": "stitched_history_gfs_2024-04-01",
+        "kind": "stitched_history",
+        "endpoint": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "gfs_global",
+          "start_date": "2024-04-01",
+          "end_date": "2024-04-01",
+          "hourly": "temperature_2m,precipitation,wind_speed_10m"
+        },
+        "variables": [
+          "temperature_2m",
+          "precipitation",
+          "wind_speed_10m"
+        ]
+      },
+      "request_url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=gfs_global&start_date=2024-04-01&end_date=2024-04-01&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m",
+      "retrieved_at_utc": "2026-12-06T14:17:54.536383+00:00",
+      "status_code": 200,
+      "bytes": 1152,
+      "sha256": "0349f1da4170e16d3da1f0c74deea6ab4fa3fc67280cf4ef6b3447ef6556f74d",
+      "file": "data/raw/weather/probes/stitched_history_gfs_2024-04-01.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "coverage": {
+        "time_count": 24,
+        "variables": {
+          "temperature_2m": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 24,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2024-04-01T00:00:00+00:00",
+            "last_finite_utc": "2024-04-01T23:00:00+00:00",
+            "complete": true
+          },
+          "precipitation": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 24,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2024-04-01T00:00:00+00:00",
+            "last_finite_utc": "2024-04-01T23:00:00+00:00",
+            "complete": true
+          },
+          "wind_speed_10m": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 24,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2024-04-01T00:00:00+00:00",
+            "last_finite_utc": "2024-04-01T23:00:00+00:00",
+            "complete": true
+          }
+        },
+        "all_requested_variables_complete": true
+      }
+    },
+    {
+      "request": {
+        "id": "fixed_lead_gfs_2024-04-01",
+        "kind": "fixed_lead",
+        "endpoint": "https://previous-runs-api.open-meteo.com/v1/forecast",
+        "params": {
+          "latitude": 51.5074,
+          "longitude": -0.1278,
+          "timezone": "UTC",
+          "models": "gfs_global",
+          "start_date": "2024-04-01",
+          "end_date": "2024-04-01",
+          "hourly": "temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1"
+        },
+        "variables": [
+          "temperature_2m_previous_day1",
+          "precipitation_previous_day1",
+          "wind_speed_10m_previous_day1"
+        ]
+      },
+      "request_url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=51.5074&longitude=-0.1278&timezone=UTC&models=gfs_global&start_date=2024-04-01&end_date=2024-04-01&hourly=temperature_2m_previous_day1%2Cprecipitation_previous_day1%2Cwind_speed_10m_previous_day1",
+      "retrieved_at_utc": "2026-12-06T14:17:55.842515+00:00",
+      "status_code": 200,
+      "bytes": 1227,
+      "sha256": "d40206a62d23ee1abe7828e7209d1ca3140e44acc773652dadbe1df542f5d9eb",
+      "file": "data/raw/weather/probes/fixed_lead_gfs_2024-04-01.json",
+      "model_input_usable": false,
+      "available_at_verified": false,
+      "coverage": {
+        "time_count": 24,
+        "variables": {
+          "temperature_2m_previous_day1": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 24,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2024-04-01T00:00:00+00:00",
+            "last_finite_utc": "2024-04-01T23:00:00+00:00",
+            "complete": true
+          },
+          "precipitation_previous_day1": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 24,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2024-04-01T00:00:00+00:00",
+            "last_finite_utc": "2024-04-01T23:00:00+00:00",
+            "complete": true
+          },
+          "wind_speed_10m_previous_day1": {
+            "present": true,
+            "length_matches_time": true,
+            "finite_count": 24,
+            "missing_or_nonfinite_count": 0,
+            "first_finite_utc": "2024-04-01T00:00:00+00:00",
+            "last_finite_utc": "2024-04-01T23:00:00+00:00",
+            "complete": true
+          }
+        },
+        "all_requested_variables_complete": true
+      }
+    }
+  ],
+  "model_input_enabled": false,
+  "coverage_is_sampled_not_exhaustive": true,
+  "license": "Check provider terms and CC BY 4.0 attribution; free service is non-commercial, rate limited.",
+  "unresolved": [
+    "verified model publication/availability time",
+    "full spatial/year coverage",
+    "final prediction window"
+  ]
+}
