@@ -66,6 +66,11 @@
 1. 下载并验证原件：`.\.venv\Scripts\python.exe scripts/05_download_osm.py`。
 2. 快照下载成功后，读取 PBF、筛机动车道路、投影并保存道路图：`.\.venv\Scripts\python.exe scripts/06_build_road_graph.py`。
 
-下载失败会返回非零状态并写 `reports/osm-download-status.json`，不会标记道路图已完成。当前网络连接源站失败，真实路网尚待验证。图处理已用合成 PBF 检查道路类型筛选、单向边、CRS 与读回，合成测试不等于伦敦实测结果。
+下载失败会返回非零状态并写 `reports/osm-download-status.json`。现已登记付卿在 `D:/lumou` 下载的历史原件，真实道路图已构建并验证。快照的实际数据截止时间为2025-01-01 21:21 UTC；官方独立MD5不可用的限制如实记录在清单中。
+
+3. 初步道路距离覆盖审计：`.\.venv\Scripts\python.exe scripts/07_audit_road_proximity.py`。
+4. 生成道路与事故点总览：`.\.venv\Scripts\python.exe scripts/08_plot_road_audit.py`，图片位于 `reports/london_road_audit_2025.png`。
+
+报告在 `docs/road_graph_audit_2025.md`。30米内道路几何覆盖98.95%，尚不代表完成最终道路单元匹配；候选搜索半径、第二近距离的50米截断与路口歧义都保留在诊断结果中。
 
 练习与当前原型继续使用已验证的 Python 3.12.9 环境。团队 Python 3.11 环境尚待另建并重验；当前 requirements.txt 仅锁定 3.12 环境，不声称已验证跨版本兼容。

@@ -1,6 +1,7 @@
 """验证 PBF 结构检查与最小体积保护。"""
 
 import importlib.util
+import shutil
 from pathlib import Path
 
 import osmium
@@ -30,7 +31,14 @@ def test_inspect_pbf_counts_objects(tmp_path):
     )
     writer.close()
     result = downloader.inspect_pbf(pbf, expected_min_bytes=100)
-    assert result == {"nodes": 2, "ways": 1, "relations": 0}
+    assert {key: result[key] for key in ["nodes", "ways", "relations"]} == {
+        "nodes": 2, "ways": 1, "relations": 0
+    }
+    chinese_directory = tmp_path / "中文目录"
+    chinese_directory.mkdir()
+    chinese_pbf = chinese_directory / "原件.osm.pbf"
+    shutil.copyfile(pbf, chinese_pbf)
+    assert downloader.inspect_pbf(chinese_pbf, expected_min_bytes=100) == result
 
 
 def test_inspect_pbf_rejects_implausibly_small_file(tmp_path):

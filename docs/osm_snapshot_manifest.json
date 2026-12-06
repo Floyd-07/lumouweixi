@@ -1,0 +1,28 @@
+{
+  "status": "downloaded_and_verified",
+  "checked_at": "2026-12-06T19:05:32.884599+08:00",
+  "source_page": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html",
+  "source_url": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-250101.osm.pbf",
+  "checksum_url": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-250101.osm.pbf.md5",
+  "snapshot_label": "2025-01-01",
+  "file": "data/raw/osm/greater-london-250101.osm.pbf",
+  "bytes": 108894214,
+  "acquisition": "pre_existing_file_registered",
+  "md5_source": null,
+  "md5_local": "a66845422de50af85cbccf1f8a12414a",
+  "sha256": "507cb534a12af5a82ac7dae1619472f2eda6848b72afd271f3981173033f8ace",
+  "pbf_contents": {
+    "nodes": 9810227,
+    "ways": 1936066,
+    "relations": 30707,
+    "header": {
+      "osmosis_replication_timestamp": "2025-01-01T21:21:00Z",
+      "generator": "osmium/1.14.0",
+      "osmosis_replication_base_url": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london-updates"
+    }
+  },
+  "checksum_warning": "404 Client Error: Not Found for url: https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-250101.osm.pbf.md5",
+  "license": "Open Database License (ODbL) 1.0; © OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "use": "2025事故工程原型使用的固定快照；不是历年道路重建，不用于宣称多年无时间泄漏验证"
+}

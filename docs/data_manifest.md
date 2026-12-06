@@ -21,3 +21,16 @@
 - 检查时间（Asia/Shanghai）：2026-12-04T23:35:41.803642+08:00
 - 文件大小：85112 bytes
 - SHA256：`51b08606ef3dad1ae5d4c8726241b022fc8e4bbdc910ef0e5cc2fb92b054fc12`
+
+## greater-london-250101.osm.pbf
+
+- 由付卿通过浏览器下载，原始位置：`D:/lumou/greater-london-250101.osm.pbf`；项目中为字节一致的副本。
+- 项目路径：`data/raw/osm/greater-london-250101.osm.pbf`。
+- 官方来源：https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-250101.osm.pbf
+- 文件大小：108,894,214 bytes。
+- 文件头数据截止时间：`2025-01-01T21:21:00Z`；文件名日期不等于当天零点快照。
+- SHA256：`507cb534a12af5a82ac7dae1619472f2eda6848b72afd271f3981173033f8ace`。
+- 已完整解析：9,810,227 个节点、1,936,066 个线要素、30,707 个关系。
+- 官方独立MD5地址返回404；记录了本地MD5与SHA256、结构解析结果，未声称通过官方独立哈希比对。
+- 许可：Open Database License (ODbL) 1.0，署名 © OpenStreetMap contributors；https://www.openstreetmap.org/copyright 。
+- 详细机器清单：`docs/osm_snapshot_manifest.json`；道路图与覆盖结果：`docs/road_graph_audit_2025.md`。

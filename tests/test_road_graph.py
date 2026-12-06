@@ -1,6 +1,7 @@
 """用可检查的合成 PBF 验证道路筛选、单向边和米制投影，不冒充真实路网验证。"""
 
 import importlib.util
+import shutil
 from pathlib import Path
 
 import geopandas as gpd
@@ -34,8 +35,13 @@ def test_drive_pbf_excludes_footway_and_preserves_oneway(tmp_path):
     ))
     writer.close()
 
+    chinese_directory = tmp_path / "中文目录"
+    chinese_directory.mkdir()
+    chinese_pbf = chinese_directory / "道路.osm.pbf"
+    shutil.copyfile(pbf, chinese_pbf)
+
     output_dir = tmp_path / "output"
-    result = builder.build_graph(pbf, output_dir)
+    result = builder.build_graph(chinese_pbf, output_dir)
     graph = ox.load_graphml(output_dir / "drive_graph_27700.graphml")
     assert 6 not in graph.nodes
     assert graph.has_edge(4, 2) and graph.has_edge(2, 5)

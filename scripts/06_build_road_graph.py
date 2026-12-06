@@ -4,12 +4,29 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
+from contextlib import contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import networkx as nx
 import osmnx as ox
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+@contextmanager
+def pbf_reader_path(source: Path):
+    """libosmium Windows 中文路径兼容：只在专用临时目录暂存只读输入。"""
+    if str(source).isascii():
+        yield source
+        return
+    with TemporaryDirectory(prefix="lumou-osm-") as temporary:
+        safe = Path(temporary) / "snapshot.osm.pbf"
+        if not str(safe).isascii():
+            raise RuntimeError("临时目录也包含非ASCII字符，需要设置ASCII路径的TMP目录")
+        shutil.copyfile(source, safe)
+        yield safe
 
 
 def serializable_attributes(frame):
@@ -29,14 +46,18 @@ def serializable_attributes(frame):
 
 def build_graph(source: Path, output_dir: Path) -> dict:
     # graph_from_pbf 在已安装 2.2.0 的 graph 模块中公开，不能假设顶层存在同名别名。
-    raw = ox.graph.graph_from_pbf(
-        source, network_type="drive", simplify=False, retain_all=True
-    )
+    print("[道路图] 读取PBF并筛选机动车道路", flush=True)
+    with pbf_reader_path(source) as readable:
+        raw = ox.graph.graph_from_pbf(
+            readable, network_type="drive", simplify=False, retain_all=True
+        )
     if raw.number_of_edges() == 0:
         raise ValueError("PBF 中未找到机动车可通行道路")
+    print(f"[道路图] 原始 {raw.number_of_nodes():,} 节点，开始简化", flush=True)
     simplified = ox.simplification.simplify_graph(
         raw, node_attrs_include=["highway"], remove_rings=False
     )
+    print("[道路图] 投影、写入并读回验证", flush=True)
     projected = ox.project_graph(simplified, to_crs="EPSG:27700")
     nodes, edges = ox.graph_to_gdfs(projected)
     edges["geometry_length_m"] = edges.geometry.length

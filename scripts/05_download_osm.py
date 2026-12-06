@@ -44,14 +44,32 @@ def inspect_pbf(path: Path, expected_min_bytes: int) -> dict:
             f"PBF 文件小于合理下限：{path.stat().st_size} < {expected_min_bytes} bytes"
         )
     counter = PbfCounter()
-    counter.apply_file(str(path), locations=False)
+    # libosmium 的部分 Windows wheel 无法通过窄字符接口打开中文路径。
+    # 小于区域原件大小的读取缓冲仅用于结构校验，避免修改原始文件名。
+    if str(path).isascii():
+        counter.apply_file(str(path), locations=False)
+        reader_source = str(path)
+    else:
+        buffer = path.read_bytes()
+        counter.apply_buffer(buffer, "pbf", locations=False)
+        reader_source = osmium.io.FileBuffer(buffer, "pbf")
+    with osmium.io.Reader(reader_source) as reader:
+        header = reader.header()
+        header_values = {
+            key: header.get(key)
+            for key in ["osmosis_replication_timestamp", "generator", "osmosis_replication_base_url"]
+            if header.get(key)
+        }
     if counter.nodes == 0 or counter.ways == 0:
         raise ValueError("PBF 结构可读，但没有节点或道路要素")
-    return {
+    contents = {
         "nodes": counter.nodes,
         "ways": counter.ways,
         "relations": counter.relations,
     }
+    if header_values:
+        contents["header"] = header_values
+    return contents
 
 
 def main() -> None:
