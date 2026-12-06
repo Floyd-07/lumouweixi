@@ -1,0 +1,13 @@
+{
+  "source_page": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html",
+  "url": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-250101.osm.pbf",
+  "checksum_url": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-250101.osm.pbf.md5",
+  "filename": "greater-london-250101.osm.pbf",
+  "snapshot_label": "2025-01-01",
+  "license": "Open Database License (ODbL) 1.0; © OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "use": "2025事故工程原型使用的固定快照；不是历年道路重建，不用于宣称多年无时间泄漏验证",
+  "connect_timeout_seconds": 15,
+  "read_timeout_seconds": 45,
+  "attempts": 3
+}

@@ -15,4 +15,5 @@ httpx
 pytest
 ruff
 pyyaml
+osmnx[pbf]==2.2.0
 

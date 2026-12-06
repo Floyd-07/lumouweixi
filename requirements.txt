@@ -71,6 +71,8 @@ notebook_shim==0.2.4
 numpy==2.5.5
 openpyxl==3.1.5
 opentelemetry-api==1.45.3
+osmium==4.3.2
+osmnx==2.2.0
 packaging==26.4
 pandas==3.1.2
 pandocfilters==1.5.1

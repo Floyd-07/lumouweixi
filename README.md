@@ -1,0 +1,71 @@
+# 路眸危析：风险预测研发起步环境
+
+这个目录用于付一顺（付卿）的道路风险研发实验。已准备工具环境与第一份真实事故数据的读取练习，尚未完成模型训练或风险模型验证。
+
+## 第一次使用
+
+1. 双击 `first-data.cmd`，查看事故记录数、字段和日期范围；简明操作说明在 `docs/01_first_data.md`。
+2. 双击 `open-project.cmd` 打开编辑器，按提示确认这是你自己的项目目录，再打开 `scripts/01_check_data.py` 看读取代码。
+3. 需要检查工具时，双击 `check-environment.cmd`；`ALL CHECKS PASSED` 表示主要工具可以运行。
+4. 需要交互式实验时，双击 `start-jupyter.cmd`，保持启动窗口打开；结束实验时在该窗口按 Ctrl+C。
+
+编辑器已配置使用项目中的 `.venv`。不需要重新安装 Python，也不需要手动执行 PowerShell 环境激活脚本。
+
+## 目录约定
+
+- `data/raw`：原始数据，保留下载原件。
+- `data/processed`：清洗和样本构造结果。
+- `scripts`：可以重复执行的脚本。
+- `notebooks`：交互式探索与学习。
+- `reports`：环境检查、数据检查及后续实验结果。
+- `models`：后续模型文件。
+- `requirements.in`：直接依赖清单。
+- `requirements.txt`：安装验证后保存的完整版本清单。
+
+真实数据、大模型、虚拟环境和本地凭据不提交到 Git。代码已保存在本地 Git 提交中，尚未连接远程仓库。
+
+## 工具用途
+
+- VS Code：编辑代码与查看项目。
+- Git：保存代码版本。
+- Python、pandas、NumPy：读取、清洗和统计数据。
+- GeoPandas、NetworkX：处理道路空间信息和关系。
+- scikit-learn、LightGBM：建立和评价简单模型。
+- JupyterLab：一小段一小段地运行实验。
+- FastAPI、Uvicorn：后续提供模型接口。
+- pytest、Ruff：检查功能与代码问题。
+- Node.js、npm：后续前端开发。
+
+## 已安装的 Codex skills
+
+- `jupyter-notebook`：协助建立清晰、可复现的实验笔记本。
+- `playwright`：协助检查网页交互和浏览器流程。
+- `security-best-practices`：在明确请求时检查 Python 或前端代码的安全问题。
+- `screenshot`：在请求截图或需要界面核查时提供截图流程。
+
+这些 skills 位于用户的 Codex skills 目录，会在下一轮对话中可用；它们不是 Python 软件包。
+
+## 下一步
+
+先完成 `docs/01_first_data.md` 中的读取练习。2025 年官方事故表与字段字典位于 `data/raw/stats19`，来源和哈希记录在 `docs/data_manifest.md`。读懂检查结果后，再筛选伦敦并核对位置字段；道路—时间样本构造和模型训练在数据含义明确后开始。
+
+环境检查脚本中的数据是人工生成的小样例，仅用于确认工具能运行，不能用于证明项目效果。
+
+## 当前可以运行的项目链路
+
+- 双击 `rebuild-data.cmd`，或运行 `.\.venv\Scripts\python.exe scripts/run_data_pipeline.py`：从原始 CSV 依次重建伦敦筛选、时间处理和空间点产物。
+- 运行 `.\.venv\Scripts\python.exe -m uvicorn server.main:app --reload` 启动本机后端。
+- 浏览器访问 `http://127.0.0.1:8000/data/summary` 查看数据规模；`http://127.0.0.1:8000/data/quality` 查看时间和坐标检查；`/docs` 提供交互测试。
+- 运行 `.\.venv\Scripts\python.exe -m pytest -q tests` 验证空间点转换、接口和合成道路图。
+- 数据状态、限制与待办见 `docs/project_status.md`；坐标审计见 `docs/coordinate_audit_2025.md`。
+
+## 固定道路快照
+
+固定来源配置位于 `configs/risk/osm_snapshot.json`，使用 2025-01-01 的 Geofabrik 大伦敦快照，先服务于 2025 年工程原型。
+
+1. 下载并验证原件：`.\.venv\Scripts\python.exe scripts/05_download_osm.py`。
+2. 快照下载成功后，读取 PBF、筛机动车道路、投影并保存道路图：`.\.venv\Scripts\python.exe scripts/06_build_road_graph.py`。
+
+下载失败会返回非零状态并写 `reports/osm-download-status.json`，不会标记道路图已完成。当前网络连接源站失败，真实路网尚待验证。图处理已用合成 PBF 检查道路类型筛选、单向边、CRS 与读回，合成测试不等于伦敦实测结果。
+
+练习与当前原型继续使用已验证的 Python 3.12.9 环境。团队 Python 3.11 环境尚待另建并重验；当前 requirements.txt 仅锁定 3.12 环境，不声称已验证跨版本兼容。

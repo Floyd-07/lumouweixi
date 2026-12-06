@@ -55,7 +55,7 @@ def main():
     preview_fields = ["collision_index", "date", "longitude", "latitude", "collision_severity"]
     print("第一课：读懂一份事故数据\n")
     print(f"事故记录：{rows:,} 行；字段：{columns} 列")
-    print("\n前十行（只展示十个关键字段）：")
+    print("\n前十行（只展示五个关键字段）：")
     print(data[preview_fields].head(10).to_string(index=False))
 
     # 3. 官方日期格式是 日/月/年；解析失败保留为 NaT，单独统计。
