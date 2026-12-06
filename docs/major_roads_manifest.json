@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "name": "major_roads_2024",
+      "year": 2024,
+      "file": "data/raw/major_roads/mrdb-2024.zip",
+      "url": "https://storage.googleapis.com/dft-statistics/road-traffic/mrdb-2024.zip",
+      "source_page": "https://roadtraffic.dft.gov.uk/downloads",
+      "license_reference": "https://roadtraffic.dft.gov.uk/downloads",
+      "bytes": 574115,
+      "sha256": "047152c1db56fe86e356dd0b862fedf0c616b31b9cc515e8520eee069ce297d7",
+      "checked_at": "2026-12-06T22:31:09.082680+08:00",
+      "http_headers": {
+        "Content-Length": "1",
+        "Last-Modified": "Sun, 15 Jun 2025 20:16:22 GMT",
+        "Content-Type": "application/zip",
+        "ETag": "\"a4a50f7bdc6936125602ced1d93eff6d\"",
+        "x-goog-hash": "crc32c=C3cRJA==, md5=pKUPe9xpNhJWAs7R2T7/bQ==",
+        "x-goog-generation": "1750018582141213",
+        "Original-Content-Length": "574115"
+      },
+      "zip_members": [
+        "MRDB_2024_published.dbf",
+        "MRDB_2024_published.prj",
+        "MRDB_2024_published.shp",
+        "MRDB_2024_published.shx"
+      ],
+      "zip_crc_verified": true,
+      "national_link_count": 17940,
+      "crs_epsg": 27700,
+      "license": "Open Government Licence v3.0, except where otherwise stated"
+    },
+    {
+      "name": "major_roads_2025",
+      "year": 2025,
+      "file": "data/raw/major_roads/mrdb-2025.zip",
+      "url": "https://storage.googleapis.com/dft-statistics/road-traffic/mrdb-2025.zip",
+      "source_page": "https://roadtraffic.dft.gov.uk/downloads",
+      "license_reference": "https://roadtraffic.dft.gov.uk/downloads",
+      "bytes": 627262,
+      "sha256": "f907b1b461209c14cc82c10a6e4d010a28429519a475f64296ef58e9c79722ec",
+      "checked_at": "2026-12-06T22:31:23.850102+08:00",
+      "http_headers": {
+        "Content-Length": "1",
+        "Last-Modified": "Tue, 04 Aug 2026 09:54:48 GMT",
+        "Content-Type": "application/zip",
+        "ETag": "\"a721978291ff009491b60f1d70443a0f\"",
+        "x-goog-hash": "crc32c=JGSOkw==, md5=pyGXgpH/AJSRtg8dcEQ6Dw==",
+        "x-goog-generation": "1785837288491451",
+        "Original-Content-Length": "627262"
+      },
+      "zip_members": [
+        "MRDB_2025_published2.shx",
+        "MRDB_2025_published2.dbf",
+        "MRDB_2025_published2.prj",
+        "MRDB_2025_published2.shp"
+      ],
+      "zip_crc_verified": true,
+      "national_link_count": 17941,
+      "crs_epsg": 27700,
+      "license": "Open Government Licence v3.0, except where otherwise stated"
+    }
+  ]
+}

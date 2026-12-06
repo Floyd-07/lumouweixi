@@ -62,3 +62,17 @@
 Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weather/probes/`，SHA256、完整请求、HTTP状态、逐变量有效数和UTC获取时间见 `docs/weather_availability_manifest.json`；解读见 `docs/weather_availability_audit.md`。
 
 保留了不可用批次的HTTP 400响应与HTTP 200但全空的响应。所有样例均未核验历史发布时间，`model_input_usable=False`。免费API限非商业用途，数据许可CC BY 4.0；署名及服务条款链接位于报告。此次为单点抽查，不是全年、全伦敦天气数据集。
+
+## DfT官方主干道路链路（MRDB）
+
+官方页面 `https://roadtraffic.dft.gov.uk/downloads` 列出2024/2025年度主干道路ZIP，原件保存在 `data/raw/major_roads/`。来源URL、下载时间、GCS generation/MD5、SHA256、ZIP成员与CRC校验见 `docs/major_roads_manifest.json`。许可为OGL v3.0，源站另有说明除外。
+
+两版CRS均EPSG:27700，全国17,940/17,941条几何，全部只有两个顶点。记录可按CP_Number对应年度主干道计数点，但几何只是端点连线，不是详细道路轨迹。年度数据和当前文件修改时间不等于历史发布日期。派生链路、两个端点、点与连线的偏差、两年变更表位于 `data/processed/major_roads_v1/`，解读见 `docs/major_road_links_audit.md`。
+
+端点到固定OSM同编号边的完整75米候选与30米接受距离标记位于 `data/processed/major_road_endpoint_candidates_v1/`。匹配过程保留OSM来源ID、u/v、桥隧与单向标签，缺layer列如实记录；平面接近没有被解释为拓扑连通或最终暴露量。
+
+## 天气批次时间元数据
+
+四个官方元数据JSON及响应头保存在 `data/raw/weather/run_metadata/` 的UTC时间戳目录，来源、获取时间、SHA256与检查结论见 `docs/weather_run_metadata_manifest.json`。新采集另建目录，不覆盖旧响应。官方模型更新文档与开放数据目录结构见 `docs/weather_run_metadata_audit.md`。
+
+最新滚动接口可得时间只证明当前滚动分发状态；历史Single Runs的created_at实测为2026年归档创建，不能代替当年发布时间。没有据此启用历史天气特征或创建定时采集任务。

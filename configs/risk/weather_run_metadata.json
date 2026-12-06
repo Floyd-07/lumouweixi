@@ -1,0 +1,33 @@
+{
+  "documentation": [
+    "https://open-meteo.com/en/docs/model-updates",
+    "https://github.com/open-meteo/open-data#data-organization",
+    "https://github.com/open-meteo/open-data#updates-to-real-time-weather-forecasts"
+  ],
+  "provider_replication_buffer_seconds": 600,
+  "historical_latency_policy_verified": false,
+  "sources": [
+    {
+      "name": "rolling_ecmwf_latest",
+      "kind": "rolling_latest",
+      "url": "https://api.open-meteo.com/data/ecmwf_ifs/static/meta.json"
+    },
+    {
+      "name": "single_ecmwf_latest",
+      "kind": "single_latest",
+      "url": "https://single-runs-api.open-meteo.com/data_run/ecmwf_ifs/latest.json"
+    },
+    {
+      "name": "single_ecmwf_2024_04_01",
+      "kind": "single_run",
+      "run_utc": "2024-04-01T00:00:00Z",
+      "url": "https://single-runs-api.open-meteo.com/data_run/ecmwf_ifs/2024/04/01/0000Z/meta.json"
+    },
+    {
+      "name": "single_ecmwf_2025_01_02",
+      "kind": "single_run",
+      "run_utc": "2025-01-02T00:00:00Z",
+      "url": "https://single-runs-api.open-meteo.com/data_run/ecmwf_ifs/2025/01/02/0000Z/meta.json"
+    }
+  ]
+}

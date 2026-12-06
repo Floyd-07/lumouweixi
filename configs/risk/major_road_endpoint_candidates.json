@@ -1,0 +1,9 @@
+{
+  "years": [2024, 2025],
+  "search_distance_m": 75.0,
+  "candidate_accept_distance_m": 30.0,
+  "nearest_tie_tolerance_m": 0.01,
+  "status": "endpoint_candidates_for_later_topological_routing",
+  "direction_and_level_validated": false,
+  "usable_as_exposure": false
+}

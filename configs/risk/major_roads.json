@@ -1,0 +1,26 @@
+{
+  "source_page": "https://roadtraffic.dft.gov.uk/downloads",
+  "years": [2024, 2025],
+  "sources": [
+    {
+      "name": "major_roads_2024",
+      "year": 2024,
+      "file": "data/raw/major_roads/mrdb-2024.zip",
+      "url": "https://storage.googleapis.com/dft-statistics/road-traffic/mrdb-2024.zip",
+      "source_page": "https://roadtraffic.dft.gov.uk/downloads",
+      "license_reference": "https://roadtraffic.dft.gov.uk/downloads"
+    },
+    {
+      "name": "major_roads_2025",
+      "year": 2025,
+      "file": "data/raw/major_roads/mrdb-2025.zip",
+      "url": "https://storage.googleapis.com/dft-statistics/road-traffic/mrdb-2025.zip",
+      "source_page": "https://roadtraffic.dft.gov.uk/downloads",
+      "license_reference": "https://roadtraffic.dft.gov.uk/downloads"
+    }
+  ],
+  "point_link_review_distance_m": 30,
+  "length_relative_review_threshold": 0.1,
+  "historical_publication_times_verified": false,
+  "exposure_assignment_finalized": false
+}

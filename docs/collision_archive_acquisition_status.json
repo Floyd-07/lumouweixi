@@ -25,7 +25,7 @@
     }
   ],
   "range_probe": "Server returned HTTP 200 and archive beginning instead of requested byte range; no resumability confirmed.",
-  "alternative_probes": "Legacy official zip returned 404; historical S3 bucket URL returned 403; query parameters returned 404. No third-party mirror adopted.",
+  "alternative_probes": "Legacy official zip returned 404; historical S3 bucket URL returned 403; query parameters returned 404. An inferred GCS location using the official hostname as bucket name also returned 404; it was not a confirmed source link. No third-party mirror adopted.",
   "next_step": "Acquire complete official archive, verify byte count and full CSV parse, then register SHA256 and extract derived 2016-2020 annual CSVs.",
   "study_range_reduced": false
 }

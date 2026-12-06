@@ -130,3 +130,17 @@
 20已完成11组伦敦中心点天气接口抽查，缓存原始响应和SHA256，并检查逐变量有效数。HTTP 200不代表有值；不同批次拼接的历史序列不代表共同预测起点已知的未来天气。完整预报批次的发布时间仍待核验，当前所有天气样例都未接入模型。
 
 报告：`docs/weather_availability_audit.md`；请求与结果清单：`docs/weather_availability_manifest.json`。离线测试覆盖缺变量、全空、未来批次、发布时间缺失和不完整窗口。
+
+## 官方主干道路端点与天气批次证据
+
+```powershell
+.\.venv\Scripts\python.exe scripts/21_audit_major_road_links.py
+.\.venv\Scripts\python.exe scripts/22_audit_weather_run_metadata.py
+.\.venv\Scripts\python.exe scripts/23_audit_link_endpoint_candidates.py
+```
+
+21取得并核验官方MRDB年度ZIP，2024/2025伦敦1,828/1,835个主干道计数点全部按精确ID对应。文件中的几何仅有两个顶点，是端点连线，不能当作真实道路中心线。23将其端点与真实OSM同编号道路建立候选，2025年1,511条链路的两端均有候选；仍需沿u/v拓扑重建路径，尚未分配交通量。
+
+22记录最新滚动接口与两组历史单批次元数据，默认重放缓存，`--refresh`另存新证据。实测历史批次归档创建于2026年，不能把归档创建时间解释为2024/2025当时的发布时间。历史天气特征仍未开放。
+
+报告：`docs/major_road_links_audit.md`、`docs/major_road_endpoint_candidates_audit.md`、`docs/weather_run_metadata_audit.md`。原始ZIP、JSON和所有候选保留，不覆盖已有事件/道路单元。

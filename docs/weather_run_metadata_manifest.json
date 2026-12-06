@@ -1,0 +1,156 @@
+{
+  "config": {
+    "documentation": [
+      "https://open-meteo.com/en/docs/model-updates",
+      "https://github.com/open-meteo/open-data#data-organization",
+      "https://github.com/open-meteo/open-data#updates-to-real-time-weather-forecasts"
+    ],
+    "provider_replication_buffer_seconds": 600,
+    "historical_latency_policy_verified": false,
+    "sources": [
+      {
+        "name": "rolling_ecmwf_latest",
+        "kind": "rolling_latest",
+        "url": "https://api.open-meteo.com/data/ecmwf_ifs/static/meta.json"
+      },
+      {
+        "name": "single_ecmwf_latest",
+        "kind": "single_latest",
+        "url": "https://single-runs-api.open-meteo.com/data_run/ecmwf_ifs/latest.json"
+      },
+      {
+        "name": "single_ecmwf_2024_04_01",
+        "kind": "single_run",
+        "run_utc": "2024-04-01T00:00:00Z",
+        "url": "https://single-runs-api.open-meteo.com/data_run/ecmwf_ifs/2024/04/01/0000Z/meta.json"
+      },
+      {
+        "name": "single_ecmwf_2025_01_02",
+        "kind": "single_run",
+        "run_utc": "2025-01-02T00:00:00Z",
+        "url": "https://single-runs-api.open-meteo.com/data_run/ecmwf_ifs/2025/01/02/0000Z/meta.json"
+      }
+    ]
+  },
+  "records": [
+    {
+      "source": {
+        "name": "rolling_ecmwf_latest",
+        "kind": "rolling_latest",
+        "url": "https://api.open-meteo.com/data/ecmwf_ifs/static/meta.json"
+      },
+      "file": "data/raw/weather/run_metadata/20261206T143532387089Z/rolling_ecmwf_latest.json",
+      "bytes": 658,
+      "sha256": "3940d13b76defdfa438b864685402be1414ca2c790b43864f2305a577b670acf",
+      "retrieved_at_utc": "2026-12-06T14:35:33.587100+00:00",
+      "status_code": 200,
+      "http_headers": {
+        "Last-Modified": "Sun, 06 Dec 2026 12:18:51 GMT",
+        "ETag": "\"1796559531-658\"",
+        "Date": "Sun, 06 Dec 2026 14:35:33 GMT"
+      },
+      "inspection": {
+        "source_kind": "rolling_latest",
+        "historical_publication_time_verified": false,
+        "usable_to_backdate_historical_features": false,
+        "run_utc": "2026-12-06T06:00:00+00:00",
+        "provider_reported_rolling_available_at": "2026-12-06T12:01:56+00:00",
+        "reported_delay_hours_this_run": 6.032222222222222,
+        "rolling_buffered_availability": "2026-12-06T12:11:56+00:00",
+        "proof_scope": "Current rolling distribution only; not historical single-run publication",
+        "metadata_known_to_this_project_at_utc": "2026-12-06T14:35:33.587100+00:00"
+      }
+    },
+    {
+      "source": {
+        "name": "single_ecmwf_latest",
+        "kind": "single_latest",
+        "url": "https://single-runs-api.open-meteo.com/data_run/ecmwf_ifs/latest.json"
+      },
+      "file": "data/raw/weather/run_metadata/20261206T143532387089Z/single_ecmwf_latest.json",
+      "bytes": 3527,
+      "sha256": "e93b71a4474e9f159a3a02db3c1015932898ee5812801c77062e1e5d5fde3394",
+      "retrieved_at_utc": "2026-12-06T14:35:34.867282+00:00",
+      "status_code": 200,
+      "http_headers": {
+        "Last-Modified": "Sun, 06 Dec 2026 12:02:41 GMT",
+        "ETag": "\"1796558561-3527\"",
+        "Date": "Sun, 06 Dec 2026 14:35:35 GMT"
+      },
+      "inspection": {
+        "source_kind": "single_latest",
+        "historical_publication_time_verified": false,
+        "usable_to_backdate_historical_features": false,
+        "run_utc": "2026-12-06T06:00:00+00:00",
+        "archive_created_at": "2026-12-06T12:02:41+00:00",
+        "archive_creation_gap_days": 0.2518634259259259,
+        "proof_scope": "Archive metadata observed now; created_at is not original forecast publication",
+        "native_variable_count": 36,
+        "native_valid_time_count": 109,
+        "metadata_known_to_this_project_at_utc": "2026-12-06T14:35:34.867282+00:00"
+      }
+    },
+    {
+      "source": {
+        "name": "single_ecmwf_2024_04_01",
+        "kind": "single_run",
+        "run_utc": "2024-04-01T00:00:00Z",
+        "url": "https://single-runs-api.open-meteo.com/data_run/ecmwf_ifs/2024/04/01/0000Z/meta.json"
+      },
+      "file": "data/raw/weather/run_metadata/20261206T143532387089Z/single_ecmwf_2024_04_01.json",
+      "bytes": 3982,
+      "sha256": "3424049a2e4c21b7db6f46390d7cbd86483775ffbf9b4d8673530615f2b39221",
+      "retrieved_at_utc": "2026-12-06T14:35:35.905808+00:00",
+      "status_code": 200,
+      "http_headers": {
+        "Last-Modified": "Thu, 02 Jul 2026 09:36:43 GMT",
+        "ETag": "\"1782985003-3982\"",
+        "Date": "Sun, 06 Dec 2026 14:35:36 GMT"
+      },
+      "inspection": {
+        "source_kind": "single_run",
+        "historical_publication_time_verified": false,
+        "usable_to_backdate_historical_features": false,
+        "run_utc": "2024-04-01T00:00:00+00:00",
+        "archive_created_at": "2026-07-02T09:30:49+00:00",
+        "archive_creation_gap_days": 822.396400462963,
+        "proof_scope": "Archive metadata observed now; created_at is not original forecast publication",
+        "native_variable_count": 43,
+        "native_valid_time_count": 125,
+        "metadata_known_to_this_project_at_utc": "2026-12-06T14:35:35.905808+00:00"
+      }
+    },
+    {
+      "source": {
+        "name": "single_ecmwf_2025_01_02",
+        "kind": "single_run",
+        "run_utc": "2025-01-02T00:00:00Z",
+        "url": "https://single-runs-api.open-meteo.com/data_run/ecmwf_ifs/2025/01/02/0000Z/meta.json"
+      },
+      "file": "data/raw/weather/run_metadata/20261206T143532387089Z/single_ecmwf_2025_01_02.json",
+      "bytes": 4382,
+      "sha256": "44dc84f7e9df52be419c11f491ab82205d53d5094a15e703b77c0cc2f15c2c0e",
+      "retrieved_at_utc": "2026-12-06T14:35:37.154741+00:00",
+      "status_code": 200,
+      "http_headers": {
+        "Last-Modified": "Wed, 01 Jul 2026 16:53:38 GMT",
+        "ETag": "\"1782924818-4382\"",
+        "Date": "Sun, 06 Dec 2026 14:35:37 GMT"
+      },
+      "inspection": {
+        "source_kind": "single_run",
+        "historical_publication_time_verified": false,
+        "usable_to_backdate_historical_features": false,
+        "run_utc": "2025-01-02T00:00:00+00:00",
+        "archive_created_at": "2026-07-01T16:47:32+00:00",
+        "archive_creation_gap_days": 545.6996759259259,
+        "proof_scope": "Archive metadata observed now; created_at is not original forecast publication",
+        "native_variable_count": 43,
+        "native_valid_time_count": 145,
+        "metadata_known_to_this_project_at_utc": "2026-12-06T14:35:37.154741+00:00"
+      }
+    }
+  ],
+  "historical_latency_policy_verified": false,
+  "model_input_enabled": false
+}
