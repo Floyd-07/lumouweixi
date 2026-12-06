@@ -88,3 +88,17 @@
 当前初版：交叉口87,782个、路段118,031个；事故候选归属20,629条，未匹配240条，歧义2,031条。参数仍待交通工程复核，没有生成最终训练标签。道路单元数量高于原规划估计，当前保持真实提取结果，不按预估数量强行删路。
 
 审计报告：`docs/road_unit_matching_2025.md`；局部图：`reports/road_unit_review_examples.png`。运行测试：`.\.venv\Scripts\python.exe -m pytest -q tests`。新阶段的源边来源、短路段、闭环、输入乱序稳定编号及歧义均有专门检查。
+
+## 官方边界与交通量审计
+
+已下载ONS 2024年12月伦敦33区BFE边界，以及DfT伦敦计数点、2000–2025年AADF和分方向AADF原件。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_external_audit.py
+```
+
+当前区内参考点单元203,531个；20,869条事故中1条位于区外约1.69米。数据全部保留，没有覆盖原始单元和事故。
+
+2025年2,050个交通计数点可关联到2,035个区内候选单元（约1%），只代表当前点到单元的候选关联，不是DfT道路链路的已验证暴露量覆盖率。Counted/Estimated、年度坐标差异、分方向重复与合计差异均单列诊断，交通量尚未作为预测输入。
+
+来源清单和限制见 `docs/external_data_sources.md`；结果见 `docs/official_boundary_audit.md`、`docs/aadf_coverage_audit.md`。

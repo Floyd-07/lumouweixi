@@ -34,3 +34,13 @@
 - 官方独立MD5地址返回404；记录了本地MD5与SHA256、结构解析结果，未声称通过官方独立哈希比对。
 - 许可：Open Database License (ODbL) 1.0，署名 © OpenStreetMap contributors；https://www.openstreetmap.org/copyright 。
 - 详细机器清单：`docs/osm_snapshot_manifest.json`；道路图与覆盖结果：`docs/road_graph_audit_2025.md`。
+
+## 官方行政边界与交通量
+
+本轮新增ONS 2024年12月伦敦33区完整精度BFE边界，以及DfT伦敦计数点、年度AADF与分方向AADF三个官方原件。来源、许可、哈希与时间分别见：
+
+- `docs/london_boundary_manifest.json`：官方ArcGIS查询、33区原始GeoJSON与元数据。
+- `docs/external_sources_manifest.json`：DfT三个未修改CSV的来源、下载时间与SHA256；大文件额外带GCS MD5比对。
+- `docs/external_data_sources.md`：含义、地理年份、历史可得性和空间关联限制。
+
+派生产物与审计报告均不覆盖既有事故、单元和候选匹配；现阶段不作训练特征或最终暴露量赋值。

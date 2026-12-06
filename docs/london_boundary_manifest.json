@@ -1,0 +1,32 @@
+{
+  "item_id": "a4d56f9755be48b0a78c120e499fa9df",
+  "source_page": "https://www.arcgis.com/home/item.html?id=a4d56f9755be48b0a78c120e499fa9df",
+  "layer_url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2024_Boundaries_UK_BFE/FeatureServer/0",
+  "vintage": "December 2024",
+  "resolution": "BFE full resolution extent, not coastline clipped",
+  "code_field": "LAD24CD",
+  "name_field": "LAD24NM",
+  "code_prefix": "E09",
+  "expected_features": 33,
+  "license_reference": "https://www.ons.gov.uk/methodology/geography/licences",
+  "license": "Open Government Licence v3.0; Source: Office for National Statistics licensed under the Open Government Licence v.3.0; Contains OS data © Crown copyright and database right 2024",
+  "file": "data/raw/boundary/ons_london_lad_dec2024_bfe.geojson",
+  "query": {
+    "where": "LAD24CD LIKE 'E09%'",
+    "outFields": "LAD24CD,LAD24NM",
+    "returnGeometry": "true",
+    "outSR": "4326",
+    "f": "geojson",
+    "orderByFields": "LAD24CD",
+    "resultRecordCount": 100
+  },
+  "resolved_url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2024_Boundaries_UK_BFE/FeatureServer/0/query?where=LAD24CD+LIKE+%27E09%25%27&outFields=LAD24CD%2CLAD24NM&returnGeometry=true&outSR=4326&f=geojson&orderByFields=LAD24CD&resultRecordCount=100",
+  "sha256": "bdad8da3d264180a47802810e13a8496814934bfe4140ab4c99fb9160e112570",
+  "bytes": 5319905,
+  "checked_at": "2026-12-06T21:40:21.482755+08:00",
+  "features": 33,
+  "projected_crs": "EPSG:27700",
+  "area_km2": 1594.6589326160822,
+  "availability_at_historical_origin_verified": false,
+  "scope_note": "Official geographic-vintage boundary for spatial audit; publication availability at forecast origins not yet verified."
+}

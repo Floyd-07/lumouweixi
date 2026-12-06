@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "name": "london_count_points",
+      "file": "data/raw/aadf/dft_countpoints_region_id_6.csv",
+      "url": "https://storage.googleapis.com/dft-statistics/road-traffic/downloads/countpoints/region_id/dft_countpoints_region_id_6.csv",
+      "source_page": "https://roadtraffic.dft.gov.uk/regions/E12000007",
+      "description": "London count point metadata, official unmodified download",
+      "license_reference": "https://roadtraffic.dft.gov.uk/about"
+    },
+    {
+      "name": "london_aadf",
+      "file": "data/raw/aadf/dft_aadf_region_id_6.csv",
+      "url": "https://storage.googleapis.com/dft-statistics/road-traffic/downloads/aadf/region_id/dft_aadf_region_id_6.csv",
+      "source_page": "https://roadtraffic.dft.gov.uk/regions/E12000007",
+      "description": "Annual average daily vehicle flow, all directions; not hourly observed traffic",
+      "license_reference": "https://roadtraffic.dft.gov.uk/about"
+    },
+    {
+      "name": "london_aadf_by_direction",
+      "file": "data/raw/aadf/dft_aadfbydirection_region_id_6.csv",
+      "url": "https://storage.googleapis.com/dft-statistics/road-traffic/downloads/aadfbydirection/region_id/dft_aadfbydirection_region_id_6.csv",
+      "source_page": "https://roadtraffic.dft.gov.uk/regions/E12000007",
+      "description": "Annual average daily vehicle flow split by travel direction",
+      "license_reference": "https://roadtraffic.dft.gov.uk/about"
+    }
+  ]
+}

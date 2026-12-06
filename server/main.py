@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -9,6 +10,7 @@ app = FastAPI(title="路眸危析 API")
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data/processed/london_collisions_2025.parquet"
 POINTS_FILE = ROOT / "data/processed/london_collision_points_2025.parquet"
+BOUNDARY_AUDIT_FILE = ROOT / "data/processed/boundary_audit_v1/audit.json"
 
 
 @app.get("/health")
@@ -56,6 +58,11 @@ def data_quality():
         "coordinate_inconsistent",
     ]
     data = pd.read_parquet(POINTS_FILE, columns=columns)
+    boundary_audit = None
+    if BOUNDARY_AUDIT_FILE.exists():
+        candidate = json.loads(BOUNDARY_AUDIT_FILE.read_text(encoding="utf-8"))
+        if candidate.get("accidents") == len(data):
+            boundary_audit = candidate
     return {
         "area": "London",
         "year": 2025,
@@ -72,7 +79,13 @@ def data_quality():
             "invalid_count": int(data["coordinate_invalid"].sum()),
             "outside_broad_bounds_count": int(data["coordinate_outside_broad_bounds"].sum()),
             "inconsistent_with_wgs84_count": int(data["coordinate_inconsistent"].sum()),
-            "official_boundary_check_completed": False,
+            "official_boundary_check_completed": boundary_audit is not None,
+        },
+        "boundary": {
+            "status": "audited_not_destructively_clipped" if boundary_audit else "not_audited",
+            "vintage": boundary_audit["official_boundary_vintage"] if boundary_audit else None,
+            "accidents_outside_london": boundary_audit["accidents_outside_london"] if boundary_audit else None,
+            "district_code_disagreement": boundary_audit["inside_accident_district_code_disagreement"] if boundary_audit else None,
         },
         "road_matching_completed": False,
     }

@@ -42,4 +42,14 @@ def test_quality_response_matches_current_data(client):
     assert quality["coordinates"]["crs"] == "EPSG:27700"
     assert quality["coordinates"]["invalid_count"] == int(data["coordinate_invalid"].sum())
     assert quality["road_matching_completed"] is False
-    assert quality["coordinates"]["official_boundary_check_completed"] is False
+    assert quality["coordinates"]["official_boundary_check_completed"] is True
+    assert quality["boundary"]["accidents_outside_london"] == 1
+    assert quality["boundary"]["status"] == "audited_not_destructively_clipped"
+
+
+def test_missing_boundary_audit_does_not_claim_completion(client, tmp_path, monkeypatch):
+    monkeypatch.setattr(main, "BOUNDARY_AUDIT_FILE", tmp_path / "absent-audit.json")
+    response = client.get("/data/quality")
+    assert response.status_code == 200
+    assert response.json()["coordinates"]["official_boundary_check_completed"] is False
+    assert response.json()["boundary"]["accidents_outside_london"] is None
