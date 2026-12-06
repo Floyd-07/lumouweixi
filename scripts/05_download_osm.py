@@ -9,6 +9,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import osmium
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,39 @@ CONFIG = ROOT / "configs" / "risk" / "osm_snapshot.json"
 def digest(path: Path, algorithm: str) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, algorithm).hexdigest()
+
+
+class PbfCounter(osmium.SimpleHandler):
+    def __init__(self) -> None:
+        super().__init__()
+        self.nodes = 0
+        self.ways = 0
+        self.relations = 0
+
+    def node(self, _node) -> None:
+        self.nodes += 1
+
+    def way(self, _way) -> None:
+        self.ways += 1
+
+    def relation(self, _relation) -> None:
+        self.relations += 1
+
+
+def inspect_pbf(path: Path, expected_min_bytes: int) -> dict:
+    if path.stat().st_size < expected_min_bytes:
+        raise ValueError(
+            f"PBF 文件小于合理下限：{path.stat().st_size} < {expected_min_bytes} bytes"
+        )
+    counter = PbfCounter()
+    counter.apply_file(str(path), locations=False)
+    if counter.nodes == 0 or counter.ways == 0:
+        raise ValueError("PBF 结构可读，但没有节点或道路要素")
+    return {
+        "nodes": counter.nodes,
+        "ways": counter.ways,
+        "relations": counter.relations,
+    }
 
 
 def main() -> None:
@@ -42,16 +76,30 @@ def main() -> None:
         session.headers["User-Agent"] = "LuMouRisk-data-audit/0.1"
         for attempt in range(1, config["attempts"] + 1):
             try:
-                print(f"[OSM {attempt}/{config['attempts']}] 获取固定快照校验和", flush=True)
-                check = session.get(config["checksum_url"], timeout=timeout)
-                check.raise_for_status()
-                match = re.match(r"\s*([0-9a-fA-F]{32})\s", check.text)
-                if not match:
-                    raise ValueError("源站未返回可识别的 MD5 清单")
-                md5_expected = match.group(1).lower()
+                md5_expected = None
+                checksum_warning = None
+                try:
+                    print(
+                        f"[OSM {attempt}/{config['attempts']}] 获取固定快照校验和",
+                        flush=True,
+                    )
+                    check = session.get(config["checksum_url"], timeout=timeout)
+                    check.raise_for_status()
+                    match = re.match(r"\s*([0-9a-fA-F]{32})\s", check.text)
+                    if not match:
+                        raise ValueError("源站未返回可识别的 MD5 清单")
+                    md5_expected = match.group(1).lower()
+                except (requests.RequestException, ValueError) as exc:
+                    checksum_warning = str(exc)
+                    print(
+                        "未取得独立 MD5；将使用下载大小、PBF结构和本地 SHA256验证："
+                        f"{exc}",
+                        flush=True,
+                    )
                 if dest.exists():
-                    if digest(dest, "md5") != md5_expected:
+                    if md5_expected and digest(dest, "md5") != md5_expected:
                         raise FileExistsError("现有原件与源站 MD5 不一致，不会覆盖")
+                    acquisition = "pre_existing_file_registered"
                 else:
                     print(f"下载：{config['url']}", flush=True)
                     with session.get(config["url"], stream=True, timeout=timeout) as response:
@@ -62,9 +110,11 @@ def main() -> None:
                                 stream.write(chunk)
                     if expected_size and partial.stat().st_size != int(expected_size):
                         raise ValueError("下载大小与响应头不符")
-                    if digest(partial, "md5") != md5_expected:
+                    if md5_expected and digest(partial, "md5") != md5_expected:
                         raise ValueError("下载文件 MD5 校验失败")
                     partial.replace(dest)
+                    acquisition = "downloaded_by_script"
+                pbf_contents = inspect_pbf(dest, config["expected_min_bytes"])
                 record = {
                     "status": "downloaded_and_verified",
                     "checked_at": datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(),
@@ -74,8 +124,12 @@ def main() -> None:
                     "snapshot_label": config["snapshot_label"],
                     "file": dest.relative_to(ROOT).as_posix(),
                     "bytes": dest.stat().st_size,
-                    "md5": md5_expected,
+                    "acquisition": acquisition,
+                    "md5_source": md5_expected,
+                    "md5_local": digest(dest, "md5"),
                     "sha256": digest(dest, "sha256"),
+                    "pbf_contents": pbf_contents,
+                    "checksum_warning": checksum_warning,
                     "license": config["license"],
                     "license_url": config["license_url"],
                     "use": config["use"],

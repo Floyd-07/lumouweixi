@@ -2,6 +2,7 @@
   "source_page": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html",
   "url": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-250101.osm.pbf",
   "checksum_url": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-250101.osm.pbf.md5",
+  "expected_min_bytes": 50000000,
   "filename": "greater-london-250101.osm.pbf",
   "snapshot_label": "2025-01-01",
   "license": "Open Database License (ODbL) 1.0; © OpenStreetMap contributors",
