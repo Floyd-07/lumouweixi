@@ -1,0 +1,17 @@
+{
+  "schema_version": "road-units-v1",
+  "status": "prototype_pending_transport_review",
+  "intersection_merge_distance_m": 15.0,
+  "intersection_radius_m": 20.0,
+  "short_segment_threshold_m": 50.0,
+  "split_above_m": 300.0,
+  "target_segment_m": 200.0,
+  "match_distance_m": 30.0,
+  "candidate_search_distance_m": 50.0,
+  "ambiguity_ratio_threshold": 0.8,
+  "tie_tolerance_m": 0.01,
+  "intersection_merge_rule": "Only directly connected intersection nodes whose connecting road length and Euclidean distance are below threshold; transitive clusters are audited.",
+  "short_segment_rule": "Absorb short paths only when incident to an intersection; keep other short paths with a review flag.",
+  "intersection_priority_rule": "Prefer covering intersection polygons, then nearest reference centre; otherwise match segments within configured distance.",
+  "scope_note": "Prototype parameters from team plan; no automatic removal of ambiguous or unmatched accidents. Layer and direction validation remains pending."
+}

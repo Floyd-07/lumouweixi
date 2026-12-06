@@ -74,3 +74,17 @@
 报告在 `docs/road_graph_audit_2025.md`。30米内道路几何覆盖98.95%，尚不代表完成最终道路单元匹配；候选搜索半径、第二近距离的50米截断与路口歧义都保留在诊断结果中。
 
 练习与当前原型继续使用已验证的 Python 3.12.9 环境。团队 Python 3.11 环境尚待另建并重验；当前 requirements.txt 仅锁定 3.12 环境，不声称已验证跨版本兼容。
+
+## 道路单元与事故匹配初版
+
+在道路图和事故空间点已生成后，双击 `build-road-units.cmd`，或运行：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_road_units.py
+```
+
+流程依次生成道路单元、逐事故候选归属、候选清单、拓扑邻接、来源长度分配、9组参数对比与人工复核样例。参数在 `configs/risk/road_units.json`，产物在 `data/processed/road_units_v1`。
+
+当前初版：交叉口87,782个、路段118,031个；事故候选归属20,629条，未匹配240条，歧义2,031条。参数仍待交通工程复核，没有生成最终训练标签。道路单元数量高于原规划估计，当前保持真实提取结果，不按预估数量强行删路。
+
+审计报告：`docs/road_unit_matching_2025.md`；局部图：`reports/road_unit_review_examples.png`。运行测试：`.\.venv\Scripts\python.exe -m pytest -q tests`。新阶段的源边来源、短路段、闭环、输入乱序稳定编号及歧义均有专门检查。
