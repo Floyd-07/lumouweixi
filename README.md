@@ -144,3 +144,16 @@
 22记录最新滚动接口与两组历史单批次元数据，默认重放缓存，`--refresh`另存新证据。实测历史批次归档创建于2026年，不能把归档创建时间解释为2024/2025当时的发布时间。历史天气特征仍未开放。
 
 报告：`docs/major_road_links_audit.md`、`docs/major_road_endpoint_candidates_audit.md`、`docs/weather_run_metadata_audit.md`。原始ZIP、JSON和所有候选保留，不覆盖已有事件/道路单元。
+
+## 官方链路的真实道路路径候选
+
+```powershell
+.\.venv\Scripts\python.exe scripts/24_reconstruct_major_road_routes.py
+.\.venv\Scripts\python.exe scripts/25_review_major_road_routes.py
+```
+
+在21、23产物就绪后，24沿同编号OSM节点拓扑搜索，保留并行边、自环和端点位于边中部的来源区间。2024/2025分别有1,338/1,341条链路取得通过当前端点、计数点位置和长度检查的候选；所有路径、失败与截断原因均保留。使用无向物理图，尚未验证方向/层高，不直接分配AADF或视为最终交通量覆盖。
+
+25生成8例可视复核和对应CSV，图片 `reports/major_road_route_review_2025.png`。多候选可能包含端点截取变化；只检出一个也不等于已证明唯一。每个编号最多枚举12条路径，阈值与长度预算见 `configs/risk/major_road_routes.json`。
+
+报告 `docs/major_road_routes_audit.md`；路径、逐源边区间和复核表位于 `data/processed/major_road_routes_v1/`。当前完整回归39项通过；原有事故与道路单元产物不变。

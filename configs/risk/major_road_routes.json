@@ -1,0 +1,14 @@
+{
+  "years": [2024, 2025],
+  "endpoint_accept_distance_m": 30.0,
+  "count_point_accept_distance_m": 30.0,
+  "max_enumerated_paths_per_reference": 12,
+  "maximum_search_length_ratio": 2.0,
+  "maximum_search_extra_m": 100.0,
+  "length_review_relative_tolerance": 0.2,
+  "length_review_absolute_tolerance_m": 50.0,
+  "geometry_node_tolerance_m": 0.1,
+  "status": "bounded_undirected_topological_route_candidates",
+  "direction_and_level_validated": false,
+  "exposure_assignment_finalized": false
+}

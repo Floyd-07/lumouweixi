@@ -76,3 +76,11 @@ Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weath
 四个官方元数据JSON及响应头保存在 `data/raw/weather/run_metadata/` 的UTC时间戳目录，来源、获取时间、SHA256与检查结论见 `docs/weather_run_metadata_manifest.json`。新采集另建目录，不覆盖旧响应。官方模型更新文档与开放数据目录结构见 `docs/weather_run_metadata_audit.md`。
 
 最新滚动接口可得时间只证明当前滚动分发状态；历史Single Runs的created_at实测为2026年归档创建，不能代替当年发布时间。没有据此启用历史天气特征或创建定时采集任务。
+
+## 官方链路在OSM中的拓扑路径候选
+
+`scripts/24_reconstruct_major_road_routes.py`使用固定2025-01-01 21:21 UTC的真实OSM道路、MRDB官方端点和AADF年度点位置重建同道路编号路径。每年年度点、官方端点、完整端点候选的SHA256写入 `data/processed/major_road_routes_v1/audit.json`；端点哈希与上一阶段产物核对，物理源边ID与道路单元来源集合核对。
+
+路径几何、路径审计和有序物理源边起止里程分别保留，不覆盖早期有界走廊建议。2024/2025分别保存14,484/14,505个候选，256,885/256,845行源边区间；均检查区间总长与几何长度一致，读取后再次验证。当前候选检查阈值为端点/计数点30米、链路长度差max(50米,20%)；搜索每编号最多12条路径且设置长度预算，不能声称穷尽或唯一。路径排名仅供复核，未将AADF值赋给道路单元。
+
+八例局部图和对应CSV位于 `reports/major_road_route_review_2025.*`，由 `scripts/25_review_major_road_routes.py`按确定规则选取；图中展示实际OSM道路、官方端点连线、候选路径、计数点与端点。报告 `docs/major_road_routes_audit.md`。样例不是随机准确率验证，方向、桥隧层高、路口命名与历史有效性仍待复核。
