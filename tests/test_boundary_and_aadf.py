@@ -31,6 +31,7 @@ def test_boundary_edges_ties_outside_and_missing_are_not_silently_dropped():
     assert result.loc[2, "outside_london"]
     assert result.loc[2, "distance_outside_london_m"] == 5
     assert result.loc[3, "missing_geometry"]
+    assert not result.loc[3, "outside_london"]  # unknown location is not an observed outside point
     assert pd.isna(result.loc[3, "distance_outside_london_m"])
     again = module.assign_districts(points, districts.iloc[::-1], "id")
     assert result.district_code.fillna("").tolist() == again.district_code.fillna("").tolist()

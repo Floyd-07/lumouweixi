@@ -102,3 +102,18 @@
 2025年2,050个交通计数点可关联到2,035个区内候选单元（约1%），只代表当前点到单元的候选关联，不是DfT道路链路的已验证暴露量覆盖率。Counted/Estimated、年度坐标差异、分方向重复与合计差异均单列诊断，交通量尚未作为预测输入。
 
 来源清单和限制见 `docs/external_data_sources.md`；结果见 `docs/official_boundary_audit.md`、`docs/aadf_coverage_audit.md`。
+
+## 多年份事故与交通量道路编号诊断
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_history_audit.py
+.\.venv\Scripts\python.exe scripts/18_audit_aadf_road_corridors.py
+```
+
+2021–2025五年伦敦原始事故共111,335条，已逐年保留完整事件、时间/坐标质量标记、官方边界归属、固定路网候选和稀疏单元日记录。20条时区歧义、1条无网格坐标均保留。第一批五年不是将8–10年计划缩减为五年；更早原件需通过官方全量档案或已核验归档来源继续获取。
+
+重要：2025道路快照用于历史事故回溯候选，并不代表2021–2024历史道路真值。所有记录保留 `road_snapshot_temporally_validated=False`，当前没有生成无泄漏训练标签或负样本。
+
+道路编号审计中，A1/A10等精确区分；种子沿唯一同编号道路保守延伸，遇分叉、记录起终交叉道路或长度预算停止。2025年1,742个计数点产生种子建议，有界走廊触及11,387个区内候选单元。尚未验证完整链路端点、方向和层高，交通量值没有填入单元；不把建议数当作暴露量覆盖率。
+
+报告：`docs/multiyear_collision_audit.md`、`docs/aadf_road_corridor_audit.md`。产物：`data/processed/collision_history_v1`、`data/processed/aadf_corridor_v1`。

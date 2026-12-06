@@ -33,9 +33,10 @@ def assign_districts(points, districts, id_column, code_field="LAD24CD", name_fi
         result.loc[first.index, "district_name"] = first.name
         result.loc[counts.index, "district_candidate_count"] = counts.to_numpy()
     union = districts.geometry.union_all()
-    outside = result.district_candidate_count.eq(0)
+    missing_geometry = points.geometry.isna() | points.geometry.is_empty
+    outside = result.district_candidate_count.eq(0) & ~missing_geometry
     result["outside_london"] = outside
-    result["missing_geometry"] = points.geometry.isna() | points.geometry.is_empty
+    result["missing_geometry"] = missing_geometry
     result["distance_outside_london_m"] = 0.0
     result.loc[outside, "distance_outside_london_m"] = shapely.distance(points.geometry.array[outside], union)
     result.loc[result.missing_geometry, "distance_outside_london_m"] = np.nan
@@ -87,7 +88,8 @@ def main():
         "outside_reference_but_geometry_intersects": int((unit_assignment.outside_london & unit_assignment.geometry_intersects_london).sum()),
         "units_entirely_disjoint_from_london": int((~unit_assignment.geometry_intersects_london).sum()),
         "unit_reference_on_multiple_districts": int(unit_assignment.boundary_tie.sum()),
-        "accidents": len(accidents), "accidents_inside_london": int((~point_assignment.outside_london).sum()),
+        "accidents": len(accidents), "accidents_inside_london": int(point_assignment.district_candidate_count.gt(0).sum()),
+        "accidents_missing_geometry": int(point_assignment.missing_geometry.sum()),
         "accidents_outside_london": int(point_assignment.outside_london.sum()),
         "accidents_outside_within_5m": int((point_assignment.outside_london & point_assignment.distance_outside_london_m.le(5)).sum()),
         "inside_accident_district_code_disagreement": int(code_mismatch.sum()),

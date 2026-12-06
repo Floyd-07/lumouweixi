@@ -1,0 +1,9 @@
+{
+  "source_page": "https://www.gov.uk/government/statistical-data-sets/road-safety-open-data",
+  "years": [2021, 2022, 2023, 2024, 2025],
+  "url_template": "https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-{year}.csv",
+  "license": "Open Government Licence v3.0, except where otherwise stated by DfT",
+  "use": "First five-year data audit; not the final 8–10 year research range. Pre-2021 data need official full-history download or verified archive source.",
+  "time_split_finalized": false,
+  "current_road_snapshot_is_historical_ground_truth": false
+}
