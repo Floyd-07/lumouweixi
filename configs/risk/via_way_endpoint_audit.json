@@ -1,0 +1,9 @@
+{
+  "years": [2024, 2025],
+  "supported_via_way_relations": "Unconditional generic no_*; one from and to, ordered distinct via ways, unique shared-node boundaries",
+  "only_via_way_conditional_or_ambiguous_members": "unresolved",
+  "endpoint_path_window_m": 30.0,
+  "raw_node_measure_tolerance_m": 0.00001,
+  "full_turn_legality_verified": false,
+  "promote_experimental_routes": false
+}

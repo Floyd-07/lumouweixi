@@ -197,3 +197,16 @@
 两年各25条实验链路中，20条至少一个几何/源边方向相容候选在支持范围内未发现冲突，2条转弯关系待查、2条方向不相容、1条无几何通过候选。全部保持完整转弯合法性未验证，正式结果仍未采纳。32输出逐链路表和四例图 `reports/experimental_turn_review_2025.png`。
 
 报告 `docs/experimental_turn_restrictions_audit.md`；全部来源、关系触发节点、逐候选正反检查在 `data/processed/experimental_turn_audit_v1/`。当前完整回归63项通过。
+
+## 多段转弯限制与端点实际到达
+
+```powershell
+.\.venv\Scripts\python.exe scripts/33_audit_via_way_and_endpoint_witnesses.py
+.\.venv\Scripts\python.exe scripts/34_review_refined_route_evidence.py
+```
+
+33补全via-way关系缺失的7个成员way，按实际原始节点顺序检查from→via→to；CP36120/36803候选实际没有进入受限掉头连接道。两年各22条实验链路至少有一个几何/源边方向相容且支持范围内静态检查未发现冲突的候选；完整通行合法性仍未验证，正式结果采纳0条。
+
+端点见证还要求真实命名路口节点落在同一候选实际经过的部分源边区间内，且沿路距相应端点≤30米。两年各只有CP27674和38815具备同一合格候选的双端实际见证。34将25条实验链路的剩余缺口导出为 `data/processed/via_way_endpoint_audit_v1/team_link_review_{year}.csv`，并生成四例图 `reports/refined_route_evidence_2025.png`。
+
+报告 `docs/via_way_endpoint_audit.md`、`docs/refined_route_review.md`。当前完整回归68项通过；条件限制、车辆口径、历史有效性和端点人工口径尚待核查。

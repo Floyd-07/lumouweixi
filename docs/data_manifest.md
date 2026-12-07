@@ -118,3 +118,13 @@ Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weath
 同目录保留逐物理边还原结果、两年各223条逐候选检查、原始有向节点段、关系触发via节点、逐链路诊断CSV/Parquet。`audit.json`记录实验审计、年度候选/来源区间与PBF SHA256。逐候选节点连续性、关系ID引用和支持范围内规则重放检查通过，正式路径审计哈希保持一致；记录 `reports/experimental-turn-verification.json`。
 
 `scripts/32_review_experimental_turn_findings.py`生成四例图/CSV，位于 `reports/experimental_turn_review_2025.*`，已查看。明确禁转样例原本几何检查也失败；不能说静态限制进一步排除了几何合格链路。两个未决链路仅作待查，不当作非法或可通行。报告 `docs/experimental_turn_restrictions_audit.md`。
+
+## 多段限制细化与实际端点见证
+
+`scripts/33_audit_via_way_and_endpoint_witnesses.py`按当前固定PBF SHA256补取相关via-way关系的7个缺失成员way，全部找到。原始成员标签、节点列表和5条相关关系保存在 `data/processed/via_way_endpoint_audit_v1/via_way_member_evidence.json`，此前31/32原始产物不覆盖。CP36120/36803的候选经完整成员及实际原始节点链确认未进入受限掉头序列，两年各8个原先未决候选在本轮支持静态范围内未发现冲突；不是删除限制或将未知设为无限制。
+
+同目录保存两年各223条细化候选检查、正反向限制关系ID/触发情况、各133行实际路径端点见证、25条逐链路汇总。见证节点必须属于真实原始ID、实际截取的源边区间、相应首尾沿路30米内及先前官方端点30米内命名交叉编号节点。截取外的节点、不同ID但同坐标节点、路径中间远处节点不纳入见证。完整合法性、端点顺序和暴露量赋值均未宣布通过。
+
+`audit.json`登记PBF、前轮转弯审计与原始证据、源边节点链、路口来源审计及逐年实验路径/区间/见证文件的SHA256。补充成员完整性、两年各223候选限制关系重放、见证节点区间与沿路距离核验通过，正式基线审计哈希保持一致；验证记录 `reports/via-way-endpoint-verification.json`。
+
+`scripts/34_review_refined_route_evidence.py`生成逐链路 `team_link_review_{year}.csv` 和 `review_manifest.json`，保留官方路口原文、长度、道路编号、估计方法及缺口类别，不将清单当作人工复核完成。四例图 `reports/refined_route_evidence_2025.png` 已查看。报告 `docs/via_way_endpoint_audit.md`、`docs/refined_route_review.md`。
