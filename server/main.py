@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -11,11 +12,58 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data/processed/london_collisions_2025.parquet"
 POINTS_FILE = ROOT / "data/processed/london_collision_points_2025.parquet"
 BOUNDARY_AUDIT_FILE = ROOT / "data/processed/boundary_audit_v1/audit.json"
+ROUTE_AUDIT_FILE = ROOT / "data/processed/major_road_routes_v1/audit.json"
+ROUTE_DIAGNOSTICS_FILE = ROOT / "data/processed/major_road_diagnostics_v1/audit.json"
+ROUTE_CONFIG_FILE = ROOT / "configs/risk/major_road_routes.json"
+ROUTE_DIAGNOSTICS_CONFIG_FILE = ROOT / "configs/risk/route_diagnostics.json"
 
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/data/road-links/quality")
+def road_link_quality():
+    """Expose actual audit counts; reject stale diagnostics without implying exposure is ready."""
+    try:
+        route_bytes = ROUTE_AUDIT_FILE.read_bytes()
+        routes = json.loads(route_bytes)
+        diagnostics = json.loads(ROUTE_DIAGNOSTICS_FILE.read_text(encoding="utf-8"))
+        route_config = json.loads(ROUTE_CONFIG_FILE.read_text(encoding="utf-8"))
+        diagnostic_config = json.loads(ROUTE_DIAGNOSTICS_CONFIG_FILE.read_text(encoding="utf-8"))
+        if routes["config"] != route_config or diagnostics["config"] != diagnostic_config:
+            raise ValueError("配置已改变，请重新运行路径重建与诊断")
+        if diagnostics["input_sha256"]["route_audit"] != hashlib.sha256(route_bytes).hexdigest():
+            raise ValueError("诊断与当前路径审计版本不一致，请重新运行诊断")
+        years = {row["year"]: row for row in routes["years"]}
+        diagnosed_years = {row["year"]: row for row in diagnostics["years"]}
+        if (len(years) != len(routes["years"]) or len(diagnosed_years) != len(diagnostics["years"])
+                or set(years) != set(diagnosed_years) or set(years) != set(route_config["years"])
+                or set(years) != set(diagnostic_config["years"])):
+            raise ValueError("路径与诊断年份不一致")
+        result = []
+        for year in sorted(years):
+            route, diagnostic = years[year], diagnosed_years[year]
+            if route["links_with_passing_candidates"] != diagnostic["passing_links"]:
+                raise ValueError("路径与诊断的链路数量不一致")
+            result.append({"year": year, "annual_count_points": route["annual_count_points"],
+                           "route_status_counts": route["status_counts"],
+                           "links_with_geometric_candidates": route["links_with_passing_candidates"],
+                           "links_with_multiple_geometric_candidates": route["links_with_multiple_passing_candidates"],
+                           "links_with_direction_compatible_candidate": diagnostic["links_with_direction_compatible_candidate"],
+                           "links_with_unexhausted_search": route["links_with_truncated_or_unexhausted_search"],
+                           "passing_candidate_direction_counts": diagnostic["passing_direction_status"],
+                           "missing_reference_diagnosis_counts": diagnostic["connector_diagnosis_counts"],
+                           "endpoint_50m_sensitivity_links": diagnostic["endpoint_50m_sensitivity_links"]})
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise HTTPException(status_code=503, detail="道路链路质量结果尚不可用或需要重建") from error
+    return {"area": "London", "stage": "route_candidates_and_diagnostics", "years": result,
+            "exposure_assignment_finalized": False, "historical_availability_validated": False,
+            "turn_restrictions_validated": False, "training_exposure_ready": False,
+            "limitations": ["行车方向仅为OSM源边证据，未核验转弯限制与分方向交通量对应。",
+                            "50米端点与缺编号道路搜索仅为诊断，没有改变正式30米阈值或补齐道路。",
+                            "候选搜索未保证穷尽；几何合格或共同区间不等于已验证暴露量。"]}
 
 
 @app.get("/data/summary")

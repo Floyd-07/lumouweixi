@@ -157,3 +157,16 @@
 25生成8例可视复核和对应CSV，图片 `reports/major_road_route_review_2025.png`。多候选可能包含端点截取变化；只检出一个也不等于已证明唯一。每个编号最多枚举12条路径，阈值与长度预算见 `configs/risk/major_road_routes.json`。
 
 报告 `docs/major_road_routes_audit.md`；路径、逐源边区间和复核表位于 `data/processed/major_road_routes_v1/`。当前完整回归39项通过；原有事故与道路单元产物不变。
+
+## 路径方向、共同区间与断点诊断
+
+```powershell
+.\.venv\Scripts\python.exe scripts/26_diagnose_major_road_routes.py
+.\.venv\Scripts\python.exe scripts/27_review_route_diagnostics.py
+```
+
+26读取完整有向OSM来源，检查每条候选沿同一遍历方向是否每段均支持；同时对已枚举几何通过候选的物理源边区间求交求并，并诊断缺编号断点。2025年1,300条链路至少有一个源边方向相容候选，41条暂未找到；86条未连通记录中63条发现经过缺编号道路的连接线索，均未加入原候选。
+
+27生成六例针对性复核图 `reports/route_diagnostic_review_2025.png`。缺编号连接长短差异大，不能统一补齐；端点50米只作敏感性比较，正式阈值仍30米。方向相容不代表转弯限制、层高或AADF方向对应已核验。报告 `docs/major_road_diagnostics_audit.md`。
+
+后端新增`GET /data/road-links/quality`，返回各年度真实审计数量及限制；陈旧配置、路径版本不一致或缺文件返回503。真实数据的FastAPI进程内测试通过，未重启旧服务；需要在新代码启动的服务中访问。当前完整回归50项通过，尚未生成可训练暴露量。

@@ -1,0 +1,11 @@
+{
+  "years": [2024, 2025],
+  "endpoint_review_distance_m": 30.0,
+  "endpoint_sensitivity_distance_m": 50.0,
+  "missing_reference_search_length_ratio": 2.0,
+  "missing_reference_search_extra_m": 100.0,
+  "status": "evidence_only_no_candidate_promotion",
+  "directions_are_osm_edge_evidence_only": true,
+  "core_intervals_are_among_enumerated_passing_candidates_only": true,
+  "exposure_assignment_finalized": false
+}

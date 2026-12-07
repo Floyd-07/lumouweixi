@@ -37,7 +37,8 @@ def tag_values(value):
     return [text]
 
 
-def physical_roads(edges):
+def directed_road_sources(edges):
+    """Assign the same stable physical identity while retaining every directed source edge."""
     frame = edges.reset_index().copy()
     if frame.crs.to_epsg() != 27700:
         raise ValueError("Road edges must use EPSG:27700")
@@ -50,7 +51,11 @@ def physical_roads(edges):
     frame["physical_edge_id"] = identities
     # Keep provenance and orientation from the deterministically first directed representative.
     frame = frame.sort_values(["physical_edge_id", "u", "v", "key"], kind="stable")
-    return frame.drop_duplicates("physical_edge_id").reset_index(drop=True)
+    return frame.reset_index(drop=True)
+
+
+def physical_roads(edges):
+    return directed_road_sources(edges).drop_duplicates("physical_edge_id").reset_index(drop=True)
 
 
 def build_units(nodes, edges, config, snapshot_sha):
