@@ -158,3 +158,11 @@ Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weath
 涉及97条物理源边、63个目标原始way，全部找到并还原，提取12条相关restriction关系并补取成员way/节点。`raw_expanded_route_evidence.json`保存固定PBF来源哈希、原始标签、关系成员和节点坐标；新增候选均重新检查，不沿用旧候选判断。`audit.json`记录基线、前轮实验、偏移诊断、PBF及各年度输入哈希。原12条区间签名与前轮实验完全一致，扩大后保留全部原候选，正式基线哈希不变，采纳0条。
 
 两年均在CP17676、46817找到原上限漏掉的同一合格路径双端30米证据；CP36120在24条时触发长度预算，不能称穷尽；CP46121仅1条路径且当前图内穷尽，证据仍不足。原25条接口统计未合并本阶段新候选。`scripts/39_review_targeted_route_search.py`从保存来源重放全部方向、原始节点链、静态关系与端点判断，并生成四例图/CSV；验证 `reports/targeted-route-search-verification.json`，报告 `docs/targeted_route_search_audit.md`。这不是准确率抽样或完整合法性认定。
+
+## 剩余路口的简化前证据与长度必要条件
+
+`scripts/40_audit_unresolved_endpoint_feasibility.py`完整扫描同一固定PBF的9,810,227个原始节点，在两年CP36120、46121官方端点250米内提取所有原始节点，按真实节点ID补查关联highway ways，并补全显式roundabout/circular连通组。局部及完整环岛成员共5,010节点、607原始way、1个显式环岛组；不是仅搜索简化图节点。原始坐标、节点/way标签、环岛成员、16项逐端点必要条件与首个被预算拒绝路径区间存入 `data/processed/unresolved_endpoint_feasibility_v1/`。
+
+两年结果一致：没有新增原简化图未保留的描述见证；CP36120 M4 J2见证距官方尾端205.99米，CP46121 A4/A316共用节点距首端194.10米，未满足30米单节点证据条件。CP46121官方首端距原始Hogarth Roundabout环岛组约23.30米，真实成员与A316共用节点ID导出 `junction_structure_review.csv`，只作路口定义线索，不判为正式通过。
+
+重建同图同端点搜索，完整复现CP36120的24条及CP46121的1条来源签名和停止原因。CP36120首个预算拒绝路径含吸附权重约3,533.56米；每端吸附≤30米，按权重排序的后续路径道路长度下界3,473.56米，超过几何允许最大1,800米。证明限同一图及约束，不把未穷尽图搜索改标为穷尽。配置、前轮/基线/PBF、年度官方源、边界与原始证据SHA256记录在审计中。41读回重放节点、描述、长度下界并绘图；验证记录 `reports/unresolved-endpoint-verification.json`，报告 `docs/unresolved_endpoint_feasibility_audit.md`。正式采纳仍0条。

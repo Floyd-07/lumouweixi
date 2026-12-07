@@ -246,3 +246,14 @@
 固定30米端点吸附和相同短环岛实验源边，单独比较12/120条枚举上限。2024/2025均发现CP17676（A5109）、CP46817（A222）存在被12条上限遗漏的合格候选，扩大搜索后同一候选的双端30米证据齐备。CP36120仍受长度预算限制；CP46121当前图内穷尽仍缺证据。新结果独立保存，不改变正式基线或原25条实验接口统计，不赋交通量。
 
 报告 `docs/targeted_route_search_audit.md`；四例图 `reports/targeted_route_search_2025.png`；读回重放280条候选、5,898行源区间、97条原始节点链和12条相关限制关系通过。完整回归84项通过，Ruff通过。搜索完整性、静态检查未发现冲突和完整合法通行分别报告。
+
+## 剩余两处路口的原始节点与长度下界
+
+```powershell
+.\.venv\Scripts\python.exe scripts/40_audit_unresolved_endpoint_feasibility.py
+.\.venv\Scripts\python.exe scripts/41_review_unresolved_junction_evidence.py
+```
+
+完整扫描固定PBF的9,810,227个原始节点，补查简化前证据；两处30米内缺失的描述见证未增加。CP36120停止后的所有路径道路长度至少3,473.56米，高于原几何条件允许的1,800米，仅扩大长度预算不能增加合格候选。CP46121首端距Hogarth Roundabout原始环岛组约23.30米，而A4/A316共用节点约194.10米，保留为“路口整体与单个节点的定义差异”复核线索，不自动改变正式判定。
+
+报告 `docs/unresolved_endpoint_feasibility_audit.md`；两例图 `reports/unresolved_junction_evidence_2025.png`；原始证据与复核清单 `data/processed/unresolved_endpoint_feasibility_v1/`。完整回归87项通过，正式基线和交通量赋值未改变。

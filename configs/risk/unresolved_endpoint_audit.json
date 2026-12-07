@@ -1,0 +1,8 @@
+{
+  "years": [2024, 2025],
+  "count_point_ids": ["36120", "46121"],
+  "raw_node_search_radius_m": 250.0,
+  "accepted_endpoint_evidence_distance_m": 30.0,
+  "baseline_promotions": 0,
+  "purpose": "Audit raw-node coverage and the geometric feasibility of paths beyond the existing search budget"
+}
