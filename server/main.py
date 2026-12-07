@@ -5,6 +5,8 @@ from pathlib import Path
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 
+from server.boundary_quality import boundary_quality
+
 app = FastAPI(title="路眸危析 API")
 
 # 找到之前保存的伦敦数据
@@ -110,6 +112,15 @@ def road_link_experiments():
             "limitations": ["50/100/250米只作诊断，正式阈值仍30米。",
                             "扩大搜索发现端点来源证据，不等于正确匹配或已验证暴露量。",
                             "街名只按原始标签精确核对，未证实历史改名，实验尚未采纳。"]}
+
+
+@app.get("/data/road-links/experiments/boundaries")
+def boundary_endpoint_diagnostics():
+    """Versioned endpoint checks and unadopted same-edge continuation hypotheses."""
+    try:
+        return boundary_quality(ROOT)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as error:
+        raise HTTPException(status_code=503, detail="边界端点诊断尚不可用或证据版本不一致，请重新核查") from error
 
 
 @app.get("/data/summary")

@@ -182,3 +182,5 @@ Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weath
 CP46121两年实际尾端均停于源边 `e_8bd2b0b41a0f2c78060cb646` 的35.341515米处，边界交点里程43.966745米；沿路差8.625230米，最近直线差8.159520米。固定原始way165357289的431129983→283262634节点段覆盖整个缺口，不新增道路边或原始节点转向，源方向相容。交点前后0.1米从行政区E09000018变为E09000013；官方端点距该交点10.07米。原路径584.94米，延续假设593.57米仍通过原长度容差，实际候选修改0条。
 
 `data/processed/boundary_endpoint_gap_audit_v1/`保存176项检查、8行阈值比较、2条年度同源边假设、原始来源节点段及2025局部几何图层；审计登记输入/输出SHA256并确认基线未变。45读回重放距离、区界成员变化、沿路里程、原始way节点段及阈值计数，验证 `reports/boundary-endpoint-gap-verification.json`。报告 `docs/boundary_endpoint_gap_audit.md`，图 `reports/boundary_endpoint_gap_2025.png`。接近容差、移动端点和保留规则三种后续方案分别列明，均未采纳改变正式规则或赋交通量。
+
+`GET /data/road-links/experiments/boundaries`读取该审计和明细，不写任何数据。核验配置、端点/路口结构上游审计与当前配置、正式路径基线及登记输入/输出SHA256，再按年度从176项端点明细重新核对8行距离统计，并检查两条延续假设的来源里程与长度守恒、行政区变更和未采纳标记。输出统计单位固定为候选端点/描述检查，整条链路数量未计算、候选修改0条、采纳0条。与原25条端点实验接口分别提供结果，不合并计数。真实TestClient返回HTTP200，验证 `reports/boundary-quality-api-verification.json`；未重启现有服务。说明 `docs/boundary_quality_api.md`。
