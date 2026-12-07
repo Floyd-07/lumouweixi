@@ -1,0 +1,10 @@
+{
+  "years": [2024, 2025],
+  "diagnostic_search_radius_m": 250.0,
+  "comparison_thresholds_m": [30.0, 50.0, 100.0, 250.0],
+  "baseline_threshold_m": 30.0,
+  "name_match": "Same exact original-tag matching as stage 35",
+  "requires_actual_raw_node_for_road_or_name_witness": true,
+  "diagnostic_only": true,
+  "change_baseline_matching": false
+}

@@ -16,6 +16,11 @@ ROUTE_AUDIT_FILE = ROOT / "data/processed/major_road_routes_v1/audit.json"
 ROUTE_DIAGNOSTICS_FILE = ROOT / "data/processed/major_road_diagnostics_v1/audit.json"
 ROUTE_CONFIG_FILE = ROOT / "configs/risk/major_road_routes.json"
 ROUTE_DIAGNOSTICS_CONFIG_FILE = ROOT / "configs/risk/route_diagnostics.json"
+SHORT_CONNECTOR_AUDIT_FILE = ROOT / "data/processed/short_roundabout_experiment_v1/audit.json"
+TYPED_ENDPOINT_AUDIT_FILE = ROOT / "data/processed/endpoint_descriptor_audit_v1/audit.json"
+ENDPOINT_OFFSET_AUDIT_FILE = ROOT / "data/processed/endpoint_offset_diagnostics_v1/audit.json"
+TYPED_ENDPOINT_CONFIG_FILE = ROOT / "configs/risk/endpoint_descriptor_audit.json"
+ENDPOINT_OFFSET_CONFIG_FILE = ROOT / "configs/risk/endpoint_offset_diagnostics.json"
 
 
 @app.get("/health")
@@ -64,6 +69,47 @@ def road_link_quality():
             "limitations": ["行车方向仅为OSM源边证据，未核验转弯限制与分方向交通量对应。",
                             "50米端点与缺编号道路搜索仅为诊断，没有改变正式30米阈值或补齐道路。",
                             "候选搜索未保证穷尽；几何合格或共同区间不等于已验证暴露量。"]}
+
+
+@app.get("/data/road-links/experiments")
+def road_link_experiments():
+    """Keep endpoint experiments visibly separate from baseline route quality."""
+    try:
+        typed_bytes = TYPED_ENDPOINT_AUDIT_FILE.read_bytes()
+        typed = json.loads(typed_bytes)
+        offsets = json.loads(ENDPOINT_OFFSET_AUDIT_FILE.read_text(encoding="utf-8"))
+        short = json.loads(SHORT_CONNECTOR_AUDIT_FILE.read_text(encoding="utf-8"))
+        typed_config = json.loads(TYPED_ENDPOINT_CONFIG_FILE.read_text(encoding="utf-8"))
+        offset_config = json.loads(ENDPOINT_OFFSET_CONFIG_FILE.read_text(encoding="utf-8"))
+        if typed["config"] != typed_config or offsets["config"] != offset_config:
+            raise ValueError("Experiment configurations changed")
+        if offsets["typed_endpoint_audit_sha256"] != hashlib.sha256(typed_bytes).hexdigest():
+            raise ValueError("Offset diagnostics are stale")
+        if short["baseline_audit_sha256"] != hashlib.sha256(ROUTE_AUDIT_FILE.read_bytes()).hexdigest():
+            raise ValueError("Baseline changed since the experiment")
+        rows, typed_rows, offset_rows = [], {r["year"]: r for r in typed["years"]}, {r["year"]: r for r in offsets["years"]}
+        if (len(typed_rows) != len(typed["years"]) or len(offset_rows) != len(offsets["years"])
+                or set(typed_rows) != set(offset_rows) or set(typed_rows) != set(typed_config["years"])
+                or set(typed_rows) != set(offset_config["years"])):
+            raise ValueError("Experiment years disagree")
+        for year in sorted(typed_rows):
+            source, diagnostic = typed_rows[year], offset_rows[year]
+            if diagnostic["links_with_pair_evidence_by_diagnostic_distance"]["30"] != source["links_with_qualified_candidate_and_both_typed_descriptor_evidence"]:
+                raise ValueError("Baseline endpoint counts disagree")
+            rows.append({"year": year, "review_links": diagnostic["review_links"],
+                         "focused_original_descriptor_type_counts": source["focused_descriptor_classes"],
+                         "qualified_links_with_baseline_endpoint_evidence": source["links_with_qualified_candidate_and_both_typed_descriptor_evidence"],
+                         "diagnostic_pair_evidence_counts_by_distance_m": diagnostic["links_with_pair_evidence_by_diagnostic_distance"],
+                         "diagnostic_status_counts": diagnostic["link_status_counts"]})
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise HTTPException(status_code=503, detail="道路端点实验结果尚不可用或版本不一致，请重新核查") from error
+    return {"area": "London", "stage": "experimental_endpoint_evidence", "years": rows,
+            "baseline_endpoint_distance_m": 30, "baseline_promotions": 0,
+            "full_turn_legality_verified": False, "historical_validity_verified": False,
+            "training_exposure_ready": False, "manual_review_completed": False,
+            "limitations": ["50/100/250米只作诊断，正式阈值仍30米。",
+                            "扩大搜索发现端点来源证据，不等于正确匹配或已验证暴露量。",
+                            "街名只按原始标签精确核对，未证实历史改名，实验尚未采纳。"]}
 
 
 @app.get("/data/summary")

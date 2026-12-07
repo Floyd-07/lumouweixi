@@ -223,3 +223,15 @@
 两年各5条实验链路在同一静态合格候选上有双端对应类型证据，比只查交叉道路编号时增加3条。尚未确认历史有效性、人工端点口径或完整合法通行，正式结果采纳0条。36生成四类对照图 `reports/typed_endpoint_review_2025.png`。
 
 报告 `docs/endpoint_descriptor_semantics_audit.md`；更新逐链路清单位于 `data/processed/endpoint_descriptor_audit_v1/typed_endpoint_team_review_{year}.csv`。当前完整回归72项通过。
+
+## 端点位置差异诊断与实验接口
+
+```powershell
+.\.venv\Scripts\python.exe scripts/37_diagnose_endpoint_offsets.py
+```
+
+在25条实验链路上独立比较30/50/100/250米证据范围；每个候选仍须通过原有几何/源边方向/支持静态检查。两年四种诊断距离的双端证据链路数均为5，扩大范围没有增加；4条仅附近有证据但候选没有实际到达，13条缺完整描述证据，3条几何/方向失败。没有将诊断阈值替换正式30米条件，也不将附近不同名称猜作改名。
+
+报告 `docs/endpoint_offset_diagnostics.md`；逐链路缺口、逐端点最近证据距离、原始街名列表与892行逐候选距离比较位于 `data/processed/endpoint_offset_diagnostics_v1/`。
+
+新增`GET /data/road-links/experiments`返回真实实验统计及未就绪标记，与正式路径质量接口区分。陈旧配置、证据哈希、基线版本、年份或30米计数不一致返回503。真实产物的进程内HTTP200验证通过，现有服务器进程未重启。当前完整回归81项通过，实验仍未采纳或赋交通量。

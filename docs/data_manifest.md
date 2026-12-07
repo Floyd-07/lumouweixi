@@ -140,3 +140,13 @@ Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weath
 同目录保存全体描述分类、实验端点详细证据、原始名称/编号见证节点、两年各223条候选双端类型检查及25条更新复核清单。`audit.json`登记PBF、前轮细化审计、边界、节点、原始源区间节点链与逐年官方点/端点/实验路径/区间/细化检查SHA256。原始标签节点、官方边界距离重放及读回通过，基线哈希不变；记录 `reports/endpoint-descriptor-verification.json`。
 
 `scripts/36_review_typed_endpoint_evidence.py`生成 `reports/typed_endpoint_review_2025.png` 和CSV，已查看。各年5条候选链路有双端类型证据，仍不表示人工口径、历史有效性、完整通行或暴露量已验证。报告 `docs/endpoint_descriptor_semantics_audit.md`。
+
+## 扩大证据范围的端点偏移诊断
+
+`scripts/37_diagnose_endpoint_offsets.py`在既有25条实验链路上补查250米内2,072个真实OSM节点及其关联2,266个原始way，均从固定PBF找到。原始标签保留在 `data/processed/endpoint_offset_diagnostics_v1/diagnostic_original_way_node_tags.json`，来源SHA256与此前固定原件一致。搜索以简化图保留的真实节点为范围，不声称穷尽原件中所有非图节点或地面路口。
+
+同目录逐年保存100个端点/原文配对的最近证据距离、原始见证节点与way ID、附近街名原始标签清单、892行候选/诊断距离比较和25条逐链路诊断。30/50/100/250米分别核对官方端点到见证节点距离、候选实际源区间到达位置及沿路到端点距离，行政边界和坐标沿用原有类型规则。四种距离下具备同一合格候选双端证据的链路均5条；4条仅附近证据齐备但未实际到达，13条证据对未找到，3条几何/方向未通过。
+
+诊断不改变端点和候选匹配正式30米条件。原30米名单须与上一阶段一致才发布诊断，所有距离下结果单调性及原始way/node见证重放通过。M4 J2节点距CP36120官方端点约205.99米，仍不能作为候选实际端点见证；MAYLANDS WAY未找到精确同节点名称，不推断改名。`audit.json`登记前轮审计、PBF和各年度点/端点/候选/区间/细化检查哈希；验证记录 `reports/endpoint-offset-verification.json`。
+
+后端`/data/road-links/experiments`从真实审计读取，校验配置、前轮证据哈希、实验所对应正式基线路径哈希、年份和30米数量一致性；返回实验采纳0、人工/历史/完整合法性/训练暴露量未完成。真实数据经进程内HTTP200验证，未重新启动旧服务。报告 `docs/endpoint_offset_diagnostics.md`。
