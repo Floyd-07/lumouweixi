@@ -285,3 +285,14 @@ CP46121尾端距边界最近8.16米，沿同一条A4物理源边继续8.63米才
 新增 `GET /data/road-links/experiments/boundaries`，从真实明细展示年度端点检查数、实际跨界数、各距离接近数，以及CP46121同源边延续假设。输出明确标记统计单位、未修改候选、采纳0条及训练暴露量未就绪；原25条实验链路接口统计保持不变。
 
 接口核对配置、基线、登记输入/输出哈希及上游审计，重新汇总明细与CSV/审计统计核对；陈旧、缺失或含义不一致返回503。真实TestClient验证HTTP200，未重启旧服务。说明 `docs/boundary_quality_api.md`；完整回归109项通过，Ruff通过。
+
+## 13条描述证据缺口的原始来源分类
+
+```powershell
+.\.venv\Scripts\python.exe scripts/46_triage_missing_endpoint_descriptors.py
+.\.venv\Scripts\python.exe scripts/47_review_missing_descriptor_triage.py
+```
+
+补查固定PBF全部原始节点及局部highway标签，没有增加新的同节点见证；每年13条链路中12条找到目标与交叉道路接入同一显式闭环环岛的线索，实际路径到达尚未核查。CP56694尚无这种闭环线索，MAYLANDS WAY仍无精确同节点名称；Charlton Church Lane名称证据已有，缺的是另一端A2204连接证据。两年原始计数点ID分别保存，不自动合并。
+
+团队清单 `data/processed/missing_descriptor_triage_v1/team_review.csv`；报告 `docs/missing_descriptor_triage.md`；四例图 `reports/missing_descriptor_triage_2025.png`。完整回归113项通过，Ruff通过，正式候选与规则未变。

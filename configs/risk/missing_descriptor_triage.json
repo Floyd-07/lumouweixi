@@ -1,0 +1,9 @@
+{
+  "years": [2024, 2025],
+  "source_diagnosis": "descriptor_pair_not_found_in_250m_search",
+  "raw_node_search_radius_m": 250.0,
+  "endpoint_distance_m": 30.0,
+  "expected_links_per_year": 13,
+  "explicit_ring_clues_only": true,
+  "baseline_promotions": 0
+}

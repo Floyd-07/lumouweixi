@@ -184,3 +184,11 @@ CP46121两年实际尾端均停于源边 `e_8bd2b0b41a0f2c78060cb646` 的35.3415
 `data/processed/boundary_endpoint_gap_audit_v1/`保存176项检查、8行阈值比较、2条年度同源边假设、原始来源节点段及2025局部几何图层；审计登记输入/输出SHA256并确认基线未变。45读回重放距离、区界成员变化、沿路里程、原始way节点段及阈值计数，验证 `reports/boundary-endpoint-gap-verification.json`。报告 `docs/boundary_endpoint_gap_audit.md`，图 `reports/boundary_endpoint_gap_2025.png`。接近容差、移动端点和保留规则三种后续方案分别列明，均未采纳改变正式规则或赋交通量。
 
 `GET /data/road-links/experiments/boundaries`读取该审计和明细，不写任何数据。核验配置、端点/路口结构上游审计与当前配置、正式路径基线及登记输入/输出SHA256，再按年度从176项端点明细重新核对8行距离统计，并检查两条延续假设的来源里程与长度守恒、行政区变更和未采纳标记。输出统计单位固定为候选端点/描述检查，整条链路数量未计算、候选修改0条、采纳0条。与原25条端点实验接口分别提供结果，不合并计数。真实TestClient返回HTTP200，验证 `reports/boundary-quality-api-verification.json`；未重启现有服务。说明 `docs/boundary_quality_api.md`。
+
+## 13条描述缺口的局部原始节点与环岛线索
+
+46按前轮`descriptor_pair_not_found_in_250m_search`分类选取2024/2025各13条链路，保留每条两个官方端点与两个文字描述的4种配对，共104项。扫描固定原件全部9,810,227节点，250米范围有31,085原始节点；补齐环岛成员后31,102节点、3,056个原始highway way、16个显式环岛连通组，全部保留来源标签和真实ID。环岛成员之外的接入way按全部原始成员节点补查，避免只靠局部简化图推断连接。
+
+完整原始节点补查没有新增同节点见证。两年每年12条链路具有同编号目标与交叉道路分别通过真实ID接入同一显式闭环的线索，共26项端点/描述线索；这不是路径实际到达或整条双端通过。CP56694（A316）尚无这类闭环线索。MAYLANDS WAY仍无精确原始同节点街名，不推断改名；Charlton Church Lane已有3个原始见证，其记录2024为CP16746、2025为CP97314，分别保留，不自动认定计数点ID迁移或建立跨年等价。
+
+`data/processed/missing_descriptor_triage_v1/`保存104项端点分类、两年26行链路清单、原始节点/way/闭环及道路接入ID、26项环岛配对线索和附近原始名称。输入/输出SHA256及基线不变标记记录于audit；47从保存来源重放同节点/街名、闭环、接入和逐项分类，另导出`team_review.csv`及四例图 `reports/missing_descriptor_triage_2025.png`。验证 `reports/missing-descriptor-triage-verification.json`，报告 `docs/missing_descriptor_triage.md`。候选未改、路径到达待查、采纳0条。
