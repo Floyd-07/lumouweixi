@@ -184,3 +184,16 @@
 29单独试验缺编号总长≤50米、原始标签全部为环岛/环行的连接线索，两年各25条。各24条有几何通过候选，22条至少有一个源边方向相容候选，均未加入正式结果；正式配置及原始ref不变。30生成四例对照图 `reports/short_roundabout_experiment_2025.png`。
 
 报告 `docs/route_source_evidence_audit.md`、`docs/short_roundabout_experiment.md`；派生产物分别在 `data/processed/route_source_evidence_v1/`、`data/processed/short_roundabout_experiment_v1/`。当前完整回归56项通过；仍需核查实验路径的完整转弯限制与端点路口。
+
+## 实验路径的转弯限制核查
+
+```powershell
+.\.venv\Scripts\python.exe scripts/31_audit_experimental_turn_restrictions.py
+.\.venv\Scripts\python.exe scripts/32_review_experimental_turn_findings.py
+```
+
+31从固定PBF补全实验路径所涉782个way、2,966个节点和61条相关限制关系，将921条物理源边全部还原为经几何与长度验证的原始节点链，包含简化道路内部的转向。仅对简单、无条件via-node关系做静态motorcar证据检查；条件限制、车辆专用和多段限制仍待查。
+
+两年各25条实验链路中，20条至少一个几何/源边方向相容候选在支持范围内未发现冲突，2条转弯关系待查、2条方向不相容、1条无几何通过候选。全部保持完整转弯合法性未验证，正式结果仍未采纳。32输出逐链路表和四例图 `reports/experimental_turn_review_2025.png`。
+
+报告 `docs/experimental_turn_restrictions_audit.md`；全部来源、关系触发节点、逐候选正反检查在 `data/processed/experimental_turn_audit_v1/`。当前完整回归63项通过。

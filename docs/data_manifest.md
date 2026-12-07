@@ -108,3 +108,13 @@ Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weath
 来源证据审计、原始标签摘录、失败表、连接分类及正式路径审计SHA256记录在 `data/processed/short_roundabout_experiment_v1/audit.json`；实验前后正式路径审计哈希一致。相关已提取限制关系ID随候选保留，提取范围不保证覆盖实验路径所有限制，未据未找到关系判断无转弯限制。所有实验产物保留正式未采纳、转弯限制未核验和暴露量未就绪标记。
 
 四例对照图和CSV位于 `reports/short_roundabout_experiment_2025.*`，由 `scripts/30_review_short_roundabout_experiment.py`按检查结果类别选择，已查看；不估计总体准确率。读回、区间/几何长度守恒与基线哈希核对记录在 `reports/short-roundabout-verification.json`。报告 `docs/route_source_evidence_audit.md` 与 `docs/short_roundabout_experiment.md`。
+
+## 实验路径原始转向与限制关系
+
+`scripts/31_audit_experimental_turn_restrictions.py`针对两年全部实验路径源way重新扫描已登记SHA256的固定PBF，提取782个way、2,966个节点坐标及61条引用目标way的restriction类型关系。原始标签、way节点列表、关系成员角色与WGS84节点坐标保存在 `data/processed/experimental_turn_audit_v1/original_experimental_way_restrictions.json`。这补全了当前PBF内引用实验源way的限制关系，未声称源站地理裁边以外或地面现实完整覆盖。
+
+921条物理源边均通过原始节点链与投影几何/长度检查，节点段保留原始way身份；逐实验路径按源区间截取后检查原始转向，正反顺序分开。单from/to/via-node、无条件通用限制按静态motorcar证据核查；复杂成员、via-way、条件限制和车辆例外保留未知，全部保持完整合法性未验证、未纳入基线。原始节点链保留简化边内部转向，不将空间靠近节点合并。
+
+同目录保留逐物理边还原结果、两年各223条逐候选检查、原始有向节点段、关系触发via节点、逐链路诊断CSV/Parquet。`audit.json`记录实验审计、年度候选/来源区间与PBF SHA256。逐候选节点连续性、关系ID引用和支持范围内规则重放检查通过，正式路径审计哈希保持一致；记录 `reports/experimental-turn-verification.json`。
+
+`scripts/32_review_experimental_turn_findings.py`生成四例图/CSV，位于 `reports/experimental_turn_review_2025.*`，已查看。明确禁转样例原本几何检查也失败；不能说静态限制进一步排除了几何合格链路。两个未决链路仅作待查，不当作非法或可通行。报告 `docs/experimental_turn_restrictions_audit.md`。

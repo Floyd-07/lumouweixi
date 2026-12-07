@@ -1,0 +1,11 @@
+{
+  "years": [2024, 2025],
+  "vehicle_profile": "generic_motorcar_static_evidence",
+  "geometry_tolerance_m": 0.1,
+  "interval_tolerance_m": 0.00001,
+  "evaluate_simple_unconditional_via_node_relations": true,
+  "conditional_or_mode_specific_relations": "unresolved",
+  "via_way_relations": "unresolved",
+  "no_model_publication_or_historical_validity_claim": true,
+  "promote_experimental_routes": false
+}
