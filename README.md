@@ -296,3 +296,14 @@ CP46121尾端距边界最近8.16米，沿同一条A4物理源边继续8.63米才
 补查固定PBF全部原始节点及局部highway标签，没有增加新的同节点见证；每年13条链路中12条找到目标与交叉道路接入同一显式闭环环岛的线索，实际路径到达尚未核查。CP56694尚无这种闭环线索，MAYLANDS WAY仍无精确同节点名称；Charlton Church Lane名称证据已有，缺的是另一端A2204连接证据。两年原始计数点ID分别保存，不自动合并。
 
 团队清单 `data/processed/missing_descriptor_triage_v1/team_review.csv`；报告 `docs/missing_descriptor_triage.md`；四例图 `reports/missing_descriptor_triage_2025.png`。完整回归113项通过，Ruff通过，正式候选与规则未变。
+
+## 候选路径的环岛实际到达实验
+
+```powershell
+.\.venv\Scripts\python.exe scripts/48_experiment_ring_path_endpoint_evidence.py
+.\.venv\Scripts\python.exe scripts/49_verify_ring_path_endpoint_evidence.py
+```
+
+保持两年各13条、98个原候选及30米条件，核对首尾窗口实际源way与对应闭环环岛的重叠。每年3条（CP17024、6243、6783）有同一静态合格候选的双端结构实验支持；3条只新增一端支持；7条没有新增端点支持。附近环岛不自动算实际到达，街名和行政边界条件保持原义。
+
+报告 `docs/ring_path_endpoint_experiment.md`；明细与清单 `data/processed/ring_path_evidence_experiment_v1/`；四例图 `reports/ring_path_endpoint_evidence_2025.png`。196条原候选、784项端点及178项实际环岛源重叠检查已重放，完整回归116项通过。道路编号能否解释为环岛整体尚未冻结，正式采纳0条，旧接口统计未合并。

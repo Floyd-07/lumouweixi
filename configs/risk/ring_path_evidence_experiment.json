@@ -1,0 +1,10 @@
+{
+  "years": [2024, 2025],
+  "scope": "existing 13 descriptor-gap links per year, including separate no-ring and name-gap records",
+  "endpoint_distance_m": 30.0,
+  "minimum_source_overlap_m": 0.00001,
+  "allow_nearby_off_path_ring": false,
+  "require_same_candidate_for_both_endpoints": true,
+  "endpoint_semantics_finalized": false,
+  "baseline_promotions": 0
+}
