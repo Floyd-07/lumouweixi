@@ -235,3 +235,14 @@
 报告 `docs/endpoint_offset_diagnostics.md`；逐链路缺口、逐端点最近证据距离、原始街名列表与892行逐候选距离比较位于 `data/processed/endpoint_offset_diagnostics_v1/`。
 
 新增`GET /data/road-links/experiments`返回真实实验统计及未就绪标记，与正式路径质量接口区分。陈旧配置、证据哈希、基线版本、年份或30米计数不一致返回503。真实产物的进程内HTTP200验证通过，现有服务器进程未重启。当前完整回归81项通过，实验仍未采纳或赋交通量。
+
+## 四条链路的路径搜索截断核查
+
+```powershell
+.\.venv\Scripts\python.exe scripts/38_audit_targeted_route_search.py
+.\.venv\Scripts\python.exe scripts/39_review_targeted_route_search.py
+```
+
+固定30米端点吸附和相同短环岛实验源边，单独比较12/120条枚举上限。2024/2025均发现CP17676（A5109）、CP46817（A222）存在被12条上限遗漏的合格候选，扩大搜索后同一候选的双端30米证据齐备。CP36120仍受长度预算限制；CP46121当前图内穷尽仍缺证据。新结果独立保存，不改变正式基线或原25条实验接口统计，不赋交通量。
+
+报告 `docs/targeted_route_search_audit.md`；四例图 `reports/targeted_route_search_2025.png`；读回重放280条候选、5,898行源区间、97条原始节点链和12条相关限制关系通过。完整回归84项通过，Ruff通过。搜索完整性、静态检查未发现冲突和完整合法通行分别报告。

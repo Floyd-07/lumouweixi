@@ -150,3 +150,11 @@ Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weath
 诊断不改变端点和候选匹配正式30米条件。原30米名单须与上一阶段一致才发布诊断，所有距离下结果单调性及原始way/node见证重放通过。M4 J2节点距CP36120官方端点约205.99米，仍不能作为候选实际端点见证；MAYLANDS WAY未找到精确同节点名称，不推断改名。`audit.json`登记前轮审计、PBF和各年度点/端点/候选/区间/细化检查哈希；验证记录 `reports/endpoint-offset-verification.json`。
 
 后端`/data/road-links/experiments`从真实审计读取，校验配置、前轮证据哈希、实验所对应正式基线路径哈希、年份和30米数量一致性；返回实验采纳0、人工/历史/完整合法性/训练暴露量未完成。真实数据经进程内HTTP200验证，未重新启动旧服务。报告 `docs/endpoint_offset_diagnostics.md`。
+
+## 四条链路的候选枚举比较
+
+`scripts/38_audit_targeted_route_search.py`针对CP17676、36120、46121、46817，在相同年度官方点/端点、30米吸附、同编号图及已核查短环岛连接源边集合上比较12/120条上限。两年合计280条候选与5,898行有序来源区间保存在 `data/processed/targeted_route_search_v1/`，含逐候选几何、方向、静态关系详情、端点证据、搜索停止原因及8行年度链路比较。
+
+涉及97条物理源边、63个目标原始way，全部找到并还原，提取12条相关restriction关系并补取成员way/节点。`raw_expanded_route_evidence.json`保存固定PBF来源哈希、原始标签、关系成员和节点坐标；新增候选均重新检查，不沿用旧候选判断。`audit.json`记录基线、前轮实验、偏移诊断、PBF及各年度输入哈希。原12条区间签名与前轮实验完全一致，扩大后保留全部原候选，正式基线哈希不变，采纳0条。
+
+两年均在CP17676、46817找到原上限漏掉的同一合格路径双端30米证据；CP36120在24条时触发长度预算，不能称穷尽；CP46121仅1条路径且当前图内穷尽，证据仍不足。原25条接口统计未合并本阶段新候选。`scripts/39_review_targeted_route_search.py`从保存来源重放全部方向、原始节点链、静态关系与端点判断，并生成四例图/CSV；验证 `reports/targeted-route-search-verification.json`，报告 `docs/targeted_route_search_audit.md`。这不是准确率抽样或完整合法性认定。

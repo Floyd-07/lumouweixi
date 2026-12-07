@@ -1,0 +1,10 @@
+{
+  "years": [2024, 2025],
+  "target_count_point_ids": ["17676", "36120", "46121", "46817"],
+  "comparison_path_limits": [12, 120],
+  "endpoint_evidence_comparison_m": [30.0, 250.0],
+  "routing_endpoint_distance_m": 30.0,
+  "reuse_only_previously_approved_experimental_connector_ids": true,
+  "baseline_candidates_promoted": false,
+  "purpose": "Isolate enumeration-limit effects without widening route endpoint snaps or adding roads"
+}
