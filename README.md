@@ -268,3 +268,14 @@
 保持50条候选（两年各25条）和正式条件，比较单节点与原始显式路口结构证据。CP46121的10个circular way组成29节点闭环，A4/A316都有真实接入点，候选首30米确实使用环岛源区间；尾端却在行政边界前8.16米结束，因此整条仍缺双端证据。M4 J2沿3个motorway_link way单向接入A4，实际汇入节点距官方尾端163.93米，仍未满足30米实际到达条件。此范围是单个标记出口支路，不是整个互通边界。
 
 报告 `docs/junction_structure_experiment.md`；三处端点图 `reports/junction_structure_experiment_2025.png`；独立原始证据和逐路径检查位于 `data/processed/junction_structure_experiment_v1/`。完整回归90项通过；结构实验未采纳或改动正式规则。
+
+## 行政边界端点截取缺口
+
+```powershell
+.\.venv\Scripts\python.exe scripts/44_audit_boundary_endpoint_gaps.py
+.\.venv\Scripts\python.exe scripts/45_verify_boundary_endpoint_gaps.py
+```
+
+CP46121尾端距边界最近8.16米，沿同一条A4物理源边继续8.63米才到实际行政区变更交点；位于同一原始way节点段，方向相容，假设延续后的长度593.57米仍在原几何容差内。只记录延续假设，原候选及区间保持不变。
+
+两年合计176项行政边界端点检查已读回重放；每年42项静态合格端点检查中，实际跨界11项，端点距边界10米内21项。此为候选端点检查数，不是链路数或准确率，两类证据分开报告。报告 `docs/boundary_endpoint_gap_audit.md`；图 `reports/boundary_endpoint_gap_2025.png`。完整回归93项通过，正式规则与交通量未变。
