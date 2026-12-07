@@ -1,0 +1,10 @@
+{
+  "years": [2024, 2025],
+  "maximum_missing_reference_length_m": 50.0,
+  "requires_all_original_way_refs_absent": true,
+  "requires_all_missing_source_ways_roundabout_or_circular": true,
+  "use_only_previously_diagnosed_connector_edges": true,
+  "baseline_configuration_unchanged": true,
+  "promote_to_baseline_candidates": false,
+  "apply_aadf_values": false
+}

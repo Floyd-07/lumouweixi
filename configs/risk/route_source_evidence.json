@@ -1,0 +1,10 @@
+{
+  "years": [2024, 2025],
+  "junction_node_distance_m": 30.0,
+  "short_missing_reference_total_m": 50.0,
+  "source": "Fixed 2025-01-01T21:21:00Z OSM PBF; original tags only",
+  "junction_match": "Exact road reference at the same real OSM node; nearby node evidence only",
+  "street_name_or_numeric_junction_matching_enabled": false,
+  "turn_restrictions_applied": false,
+  "promote_diagnostic_paths": false
+}

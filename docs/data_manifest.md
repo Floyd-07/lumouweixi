@@ -94,3 +94,17 @@ Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weath
 缺编号连接仅使用同编号或无编号的真实u/v边，按预算搜索，不新增平面相交节点，不经过其他已知道路编号。2024/2025分别发现66/63条记录的连接线索，涉及432/387个唯一缺编号物理源边。长绕行可能并非正确官方链路，因此不将线索接入原候选或暴露量。
 
 `scripts/27_review_route_diagnostics.py`生成六例图与对应CSV，位于 `reports/route_diagnostic_review_2025.*`；图已人工查看。样例按诊断类别确定选择，不能估计总体准确率。质量接口依赖当前路径审计SHA256及配置一致性，未通过时返回503。测试及读回结果在 `reports/route-diagnostics-verification.json`。
+
+## 固定PBF原始标签与交叉编号证据
+
+`scripts/28_audit_route_source_evidence.py`先核验原始PBF的已登记SHA256，回查缺编号及方向冲突候选涉及的12,296条物理源边所对应9,682个way，全部找到。完整way标签、节点ID与涉及目标way的1,197条restriction关系（含成员、角色、车辆例外与条件标签）保存在 `data/processed/route_source_evidence_v1/original_way_and_restriction_evidence.json`，未修改原始标签、尚未将限制应用到路由。
+
+同目录保存物理边原始标签摘要、逐年缺编号线索分类、官方端点附近的真实节点交叉道路编号证据。`audit.json`记录PBF、OSM边文件、方向/失败表、路径源区间、年度计数点及官方端点的SHA256。见证节点要求目标道路和命名交叉编号在同一真实节点连接；不按几何相近合并节点。普通街名、数字路口及同目标编号不作模糊判定。
+
+## 短无编号环岛独立实验
+
+`scripts/29_experiment_short_roundabout_connectors.py`仅临时允许既有诊断中的短无编号环岛源边参与相应编号图搜索，原始标签和正式候选产物不写入。两年各25条线索、223条实验路径、7,401条有序源边区间；实际经过的缺编号总长≤50米，沿用端点/计数点30米、长度检查和搜索预算。各24条链路通过几何候选检查，22条至少有一个源边方向相容候选。
+
+来源证据审计、原始标签摘录、失败表、连接分类及正式路径审计SHA256记录在 `data/processed/short_roundabout_experiment_v1/audit.json`；实验前后正式路径审计哈希一致。相关已提取限制关系ID随候选保留，提取范围不保证覆盖实验路径所有限制，未据未找到关系判断无转弯限制。所有实验产物保留正式未采纳、转弯限制未核验和暴露量未就绪标记。
+
+四例对照图和CSV位于 `reports/short_roundabout_experiment_2025.*`，由 `scripts/30_review_short_roundabout_experiment.py`按检查结果类别选择，已查看；不估计总体准确率。读回、区间/几何长度守恒与基线哈希核对记录在 `reports/short-roundabout-verification.json`。报告 `docs/route_source_evidence_audit.md` 与 `docs/short_roundabout_experiment.md`。

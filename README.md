@@ -170,3 +170,17 @@
 27生成六例针对性复核图 `reports/route_diagnostic_review_2025.png`。缺编号连接长短差异大，不能统一补齐；端点50米只作敏感性比较，正式阈值仍30米。方向相容不代表转弯限制、层高或AADF方向对应已核验。报告 `docs/major_road_diagnostics_audit.md`。
 
 后端新增`GET /data/road-links/quality`，返回各年度真实审计数量及限制；陈旧配置、路径版本不一致或缺文件返回503。真实数据的FastAPI进程内测试通过，未重启旧服务；需要在新代码启动的服务中访问。当前完整回归50项通过，尚未生成可训练暴露量。
+
+## 原始标签核查与短环岛连接实验
+
+```powershell
+.\.venv\Scripts\python.exe scripts/28_audit_route_source_evidence.py
+.\.venv\Scripts\python.exe scripts/29_experiment_short_roundabout_connectors.py
+.\.venv\Scripts\python.exe scripts/30_review_short_roundabout_experiment.py
+```
+
+28从已校验PBF原件回查9,682个目标way（全部找到）及1,197条相关限制关系，确认缺编号线索原始标签也没有ref。端点路口只按真实同节点的道路编号留证据，普通街名和纯数字路口保持未判定；限制关系尚未应用。
+
+29单独试验缺编号总长≤50米、原始标签全部为环岛/环行的连接线索，两年各25条。各24条有几何通过候选，22条至少有一个源边方向相容候选，均未加入正式结果；正式配置及原始ref不变。30生成四例对照图 `reports/short_roundabout_experiment_2025.png`。
+
+报告 `docs/route_source_evidence_audit.md`、`docs/short_roundabout_experiment.md`；派生产物分别在 `data/processed/route_source_evidence_v1/`、`data/processed/short_roundabout_experiment_v1/`。当前完整回归56项通过；仍需核查实验路径的完整转弯限制与端点路口。
