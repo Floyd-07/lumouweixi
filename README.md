@@ -257,3 +257,14 @@
 完整扫描固定PBF的9,810,227个原始节点，补查简化前证据；两处30米内缺失的描述见证未增加。CP36120停止后的所有路径道路长度至少3,473.56米，高于原几何条件允许的1,800米，仅扩大长度预算不能增加合格候选。CP46121首端距Hogarth Roundabout原始环岛组约23.30米，而A4/A316共用节点约194.10米，保留为“路口整体与单个节点的定义差异”复核线索，不自动改变正式判定。
 
 报告 `docs/unresolved_endpoint_feasibility_audit.md`；两例图 `reports/unresolved_junction_evidence_2025.png`；原始证据与复核清单 `data/processed/unresolved_endpoint_feasibility_v1/`。完整回归87项通过，正式基线和交通量赋值未改变。
+
+## 大型路口结构独立实验
+
+```powershell
+.\.venv\Scripts\python.exe scripts/42_experiment_junction_structure_evidence.py
+.\.venv\Scripts\python.exe scripts/43_review_junction_structure_experiment.py
+```
+
+保持50条候选（两年各25条）和正式条件，比较单节点与原始显式路口结构证据。CP46121的10个circular way组成29节点闭环，A4/A316都有真实接入点，候选首30米确实使用环岛源区间；尾端却在行政边界前8.16米结束，因此整条仍缺双端证据。M4 J2沿3个motorway_link way单向接入A4，实际汇入节点距官方尾端163.93米，仍未满足30米实际到达条件。此范围是单个标记出口支路，不是整个互通边界。
+
+报告 `docs/junction_structure_experiment.md`；三处端点图 `reports/junction_structure_experiment_2025.png`；独立原始证据和逐路径检查位于 `data/processed/junction_structure_experiment_v1/`。完整回归90项通过；结构实验未采纳或改动正式规则。

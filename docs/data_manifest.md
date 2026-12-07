@@ -166,3 +166,11 @@ Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weath
 两年结果一致：没有新增原简化图未保留的描述见证；CP36120 M4 J2见证距官方尾端205.99米，CP46121 A4/A316共用节点距首端194.10米，未满足30米单节点证据条件。CP46121官方首端距原始Hogarth Roundabout环岛组约23.30米，真实成员与A316共用节点ID导出 `junction_structure_review.csv`，只作路口定义线索，不判为正式通过。
 
 重建同图同端点搜索，完整复现CP36120的24条及CP46121的1条来源签名和停止原因。CP36120首个预算拒绝路径含吸附权重约3,533.56米；每端吸附≤30米，按权重排序的后续路径道路长度下界3,473.56米，超过几何允许最大1,800米。证明限同一图及约束，不把未穷尽图搜索改标为穷尽。配置、前轮/基线/PBF、年度官方源、边界与原始证据SHA256记录在审计中。41读回重放节点、描述、长度下界并绘图；验证记录 `reports/unresolved-endpoint-verification.json`，报告 `docs/unresolved_endpoint_feasibility_audit.md`。正式采纳仍0条。
+
+## 显式路口结构与同一候选双端比较
+
+`scripts/42_experiment_junction_structure_evidence.py`从同一PBF完整提取精确ref=M4且highway=motorway_link的way，以真实标签为J2的节点12194074限定单个连接道连通组，并提取全部接触该组的原始highway way。得到9398046、38815795、636691016三条way，原始单向连续节点链长370.75米，真实A4汇入节点12191187距CP36120官方尾端163.93米，未满足30米内实际到达；没有把高速主线投影或平面相交当接入，也未声称得到互通整体、全车辆口径或完整禁转合法性。
+
+原始Hogarth Roundabout的10个circular way按真实ID组成29节点闭环，A4/A316均有真实接入。CP46121官方首端距环岛23.30米，同一候选首30米实际源区间全部来自环岛way，独立结构证据成立；尾端仍距ONS行政边界最近8.16米而未实际跨界。两年各24+1条原候选，几何、来源签名和静态检查均不变；单个端点补证未形成整条双端通过。未调整原始数据、30米阈值、正式基线或旧实验接口统计。
+
+`data/processed/junction_structure_experiment_v1/`保存原始标签/坐标/节点链、显式结构几何、逐候选原/实验端点标记、104项结构/跨界检查、年度链路比较及输入输出SHA256。43重放原始闭环、真实道路接入、单向支路、源区间实际重叠、跨界距离与原候选一致性；报告 `docs/junction_structure_experiment.md`，图 `reports/junction_structure_experiment_2025.png`，验证 `reports/junction-structure-verification.json`。正式采纳0条。

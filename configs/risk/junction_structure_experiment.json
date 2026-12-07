@@ -1,0 +1,12 @@
+{
+  "years": [2024, 2025],
+  "count_point_ids": ["36120", "46121"],
+  "endpoint_distance_m": 30.0,
+  "route_path_limit": 120,
+  "motorway_reference": "M4",
+  "motorway_junction_node_id": 12194074,
+  "motorway_junction_ref": "2",
+  "roundabout_requires_closed_raw_cycle": true,
+  "motorway_scope": "single_labelled_exit_branch_only",
+  "baseline_promotions": 0
+}
