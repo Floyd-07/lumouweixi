@@ -210,3 +210,16 @@
 端点见证还要求真实命名路口节点落在同一候选实际经过的部分源边区间内，且沿路距相应端点≤30米。两年各只有CP27674和38815具备同一合格候选的双端实际见证。34将25条实验链路的剩余缺口导出为 `data/processed/via_way_endpoint_audit_v1/team_link_review_{year}.csv`，并生成四例图 `reports/refined_route_evidence_2025.png`。
 
 报告 `docs/via_way_endpoint_audit.md`、`docs/refined_route_review.md`。当前完整回归68项通过；条件限制、车辆口径、历史有效性和端点人工口径尚待核查。
+
+## 端点原文含义核查
+
+```powershell
+.\.venv\Scripts\python.exe scripts/35_audit_endpoint_descriptor_semantics.py
+.\.venv\Scripts\python.exe scripts/36_review_typed_endpoint_evidence.py
+```
+
+35将全体主干道路端点原文区分为道路编号、街名、行政边界、明确坐标及高速路口。25条实验链路的50个描述包含7个行政边界、2个街名、2个坐标；“LA Boundary”用ONS官方行政区边界核查，街名从原始OSM同节点标签精确核查，不作模糊匹配。
+
+两年各5条实验链路在同一静态合格候选上有双端对应类型证据，比只查交叉道路编号时增加3条。尚未确认历史有效性、人工端点口径或完整合法通行，正式结果采纳0条。36生成四类对照图 `reports/typed_endpoint_review_2025.png`。
+
+报告 `docs/endpoint_descriptor_semantics_audit.md`；更新逐链路清单位于 `data/processed/endpoint_descriptor_audit_v1/typed_endpoint_team_review_{year}.csv`。当前完整回归72项通过。

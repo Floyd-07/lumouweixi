@@ -128,3 +128,15 @@ Open-Meteo官方接口11个请求的原始JSON与元数据位于 `data/raw/weath
 `audit.json`登记PBF、前轮转弯审计与原始证据、源边节点链、路口来源审计及逐年实验路径/区间/见证文件的SHA256。补充成员完整性、两年各223候选限制关系重放、见证节点区间与沿路距离核验通过，正式基线审计哈希保持一致；验证记录 `reports/via-way-endpoint-verification.json`。
 
 `scripts/34_review_refined_route_evidence.py`生成逐链路 `team_link_review_{year}.csv` 和 `review_manifest.json`，保留官方路口原文、长度、道路编号、估计方法及缺口类别，不将清单当作人工复核完成。四例图 `reports/refined_route_evidence_2025.png` 已查看。报告 `docs/via_way_endpoint_audit.md`、`docs/refined_route_review.md`。
+
+## 端点描述类型与对应来源
+
+`scripts/35_audit_endpoint_descriptor_semantics.py`保留2024/2025全部主干道3,656/3,670个端点原文及解析JSON，不将行政边界、坐标或数字路口当成街名缺失。25条实验链路的50个描述分为38个编号、7个行政边界、2个街名、2个坐标和1个高速路口，两种几何首尾顺序分别核查，各年100个描述/端点配对结果保留。
+
+实验端点附近446个原始way、292个节点全部从固定PBF核对；原始way标签/节点列表和节点标签保存于 `data/processed/endpoint_descriptor_audit_v1/raw_endpoint_way_node_tags.json`。街名仅NFKC、大小写、空白及撇号规范化完整匹配，可查原始name/official_name/alt_name/name:en；同一原始节点还须连接目标编号道路，目标道路自身名称不充当交叉街名。原始标签证据不补写ref，不模糊扩写Rd/Road。
+
+行政边界来源为已有ONS 2024年12月LAD BFE（含伦敦区间内部边界），明确坐标则从DfT原文字段解析WGS84后投影27700。前者要求官方端点距边界≤30米且候选相应首/尾30米实际路径窗口与边界相交；后者仅作官方端点及实际路径首尾的坐标接近检查，不推断路口身份。边界历史有效性未确认，高速数字路口需原始motorway_junction节点/ref/道路上下文，不能只匹配数字。
+
+同目录保存全体描述分类、实验端点详细证据、原始名称/编号见证节点、两年各223条候选双端类型检查及25条更新复核清单。`audit.json`登记PBF、前轮细化审计、边界、节点、原始源区间节点链与逐年官方点/端点/实验路径/区间/细化检查SHA256。原始标签节点、官方边界距离重放及读回通过，基线哈希不变；记录 `reports/endpoint-descriptor-verification.json`。
+
+`scripts/36_review_typed_endpoint_evidence.py`生成 `reports/typed_endpoint_review_2025.png` 和CSV，已查看。各年5条候选链路有双端类型证据，仍不表示人工口径、历史有效性、完整通行或暴露量已验证。报告 `docs/endpoint_descriptor_semantics_audit.md`。
