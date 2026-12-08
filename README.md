@@ -271,6 +271,8 @@ CP37103（A402）与CP38364（A2043）两年各12条候选均过几何门槛，�
 
 相同端点、同一连接边和原几何规则下，候选上限12→120→500后，500条中404条几何合格；其中7条反向单向候选还通过支持范围静态转向检查，原文坐标距实际首尾均不超过30米。搜索仍因500条上限停止；这7条没有正式采纳，AADF方向口径和完整通行仍未验证。报告`docs/cp92072_expanded_search.md`及逐候选、原始节点链、限制关系、停止原因与哈希记录保存在`data/processed/cp92072_expanded_search_v1/`。
 
+最新三条未决项补充清单：`.venv/Scripts/python.exe scripts/61_build_route_failure_followup.py`，结果 `data/processed/route_failure_followup_v1/`，说明 `docs/route_failure_followup.md`。该表用于展示当前细查状态，不覆盖原25条分阶段证据快照。
+
 ## 剩余两处路口的原始节点与长度下界
 
 ```powershell
