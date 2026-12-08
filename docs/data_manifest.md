@@ -233,6 +233,8 @@ CP58197重建后的理论边界交点与边界距离约1.82e-11米，实验明�
 
 `scripts/59_audit_direction_conflict_source_ways.py`进一步从原始固定PBF抽取相关237个way，将候选方向冲突逐段与原始标签精确对应。A402组38个有方向约束的way分别属于路径源顺序-only及反向-only两组；A2043组13个way也分属相反组。两组way均反复出现于12条候选，佐证路径方向冲突并非只在未编号连接边。原始标签、每段证据及输入输出哈希位于`data/processed/direction_conflict_source_audit_v1/`；详细报告`docs/direction_conflict_source_audit.md`。结论不外推到未枚举路径，正式路径不变。
 
+`scripts/60_expand_cp92072_search.py`用相同端点吸附、连接边及长度容差重跑CP92072两年12/120条候选。12条重建复现原路径签名；120条集合包含原集合。每年发现32条几何合格候选，但它们全为`neither_order`；2条仅反向相容候选仍长度不合格。搜索均达上限未穷尽，正式基线未改。详情与输入输出哈希位于`data/processed/cp92072_expanded_search_v1/`，报告`docs/cp92072_expanded_search.md`。
+
 56从8轮配置/审计和候选明细重构2024/2025各25条年度链路记录，来源清单登记78个输入文件的SHA256。逐条保留5类实验条件下同一合格候选双端支持的见证ID，按首次支持阶段互斥计数：每年原类型5条、扩大枚举新增2条、环岛遍历新增3条、真实接入节点新增5条、独立小端点调整新增2条；另8条待查（3条几何/方向、3条来源位置、2条端点定义/到达）。17条汇总只表示不同实验条件下的证据存在，不能用于统一规则准确率、正式采纳或暴露量覆盖；不跨候选拼接两端，也不合并年度不同计数点身份。
 
 `data/processed/endpoint_evidence_review_v1/`保存`review.json`、50行`team_review.csv`及输入输出版本审计。`GET /data/road-links/experiments/review`核对当前配置/上游版本、基线和来源，重新计算同候选证据及阶段汇总，与保存结果严格对照，缺失或陈旧返回503。原接口保持原统计；真实TestClient返回HTTP200，未重启现有服务。

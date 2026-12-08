@@ -263,6 +263,14 @@ CP37103（A402）与CP38364（A2043）两年各12条候选均过几何门槛，�
 
 固定PBF重放确认CP37103候选涉及两组`oneway=yes`、`ref=A402`的Goldhawk Road way，分别只能支持路径源顺序或反向；CP38364候选也串联了只能支持相反方向的`oneway=yes`、`ref=A2043` way。每组两种方向证据都出现于所有12条候选。此结论仅针对已枚举路径，候选上限外仍未排除。逐区间原始标签和逐way计数位于`data/processed/direction_conflict_source_audit_v1/`；报告`docs/direction_conflict_source_audit.md`。不调整正式路径或交通量。
 
+## CP92072 的候选截断复核
+
+```powershell
+.\.venv\Scripts\python.exe scripts/60_expand_cp92072_search.py
+```
+
+相同端点、同一连接边和原几何规则下，候选上限12→120后出现32条几何合格路线，但它们方向都不相容；另2条反向相容候选长度仍不合格。120条搜索仍被上限截断。报告`docs/cp92072_expanded_search.md`及独立候选、停止原因与哈希记录保存在`data/processed/cp92072_expanded_search_v1/`。
+
 ## 剩余两处路口的原始节点与长度下界
 
 ```powershell
