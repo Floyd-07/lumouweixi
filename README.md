@@ -273,6 +273,8 @@ CP37103（A402）与CP38364（A2043）两年各12条候选均过几何门槛，�
 
 最新三条未决项补充清单：`.venv/Scripts/python.exe scripts/61_build_route_failure_followup.py`，结果 `data/processed/route_failure_followup_v1/`，说明 `docs/route_failure_followup.md`。该表用于展示当前细查状态，不覆盖原25条分阶段证据快照。
 
+七条A117反向候选对照图和路边重叠分析：`.venv/Scripts/python.exe scripts/62_review_cp92072_reverse_candidates.py`；报告`docs/cp92072_candidate_review.md`，图`reports/cp92072_reverse_candidates_2025.png`。七条路径共有28条物理路边、并集37条，候选保持未采纳。
+
 ## 剩余两处路口的原始节点与长度下界
 
 ```powershell
