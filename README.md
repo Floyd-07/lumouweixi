@@ -234,6 +234,14 @@
 
 报告 `docs/endpoint_offset_diagnostics.md`；逐链路缺口、逐端点最近证据距离、原始街名列表与892行逐候选距离比较位于 `data/processed/endpoint_offset_diagnostics_v1/`。
 
+## 三条几何/方向失败的逐候选复核
+
+```powershell
+.\.venv\Scripts\python.exe scripts/58_diagnose_geometry_direction_failures.py
+```
+
+CP37103（A402）与CP38364（A2043）两年各12条候选均过几何门槛，但方向结果均为`neither_order`；CP92072（A117）两年各12条候选都因长度比官方值短约372米、超过长度容差而几何失败。前两条路径搜索尚未穷尽；当前候选均无同一路径双端实际节点见证，静态转向不冲突不等于完整合法通行。报告 `docs/geometry_direction_failure_diagnosis.md`；逐链路与72条候选独立记录在 `data/processed/geometry_direction_failure_diagnosis_v1/`。正式候选和端点规则未变。
+
 新增`GET /data/road-links/experiments`返回真实实验统计及未就绪标记，与正式路径质量接口区分。陈旧配置、证据哈希、基线版本、年份或30米计数不一致返回503。真实产物的进程内HTTP200验证通过，现有服务器进程未重启。当前完整回归81项通过，实验仍未采纳或赋交通量。
 
 ## 四条链路的路径搜索截断核查
