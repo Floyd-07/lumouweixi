@@ -275,6 +275,8 @@ CP37103（A402）与CP38364（A2043）两年各12条候选均过几何门槛，�
 
 七条A117反向候选对照图和路边重叠分析：`.venv/Scripts/python.exe scripts/62_review_cp92072_reverse_candidates.py`；报告`docs/cp92072_candidate_review.md`，图`reports/cp92072_reverse_candidates_2025.png`。七条路径共有28条物理路边、并集37条，候选保持未采纳。
 
+A117分方向AADF核查：`.venv/Scripts/python.exe scripts/63_audit_cp92072_aadf_directions.py`；2020–2025每年都有N/S两方向流量，但源元数据未将方向码对应到DfT端点顺序或OSM单行way。报告`docs/cp92072_aadf_direction_audit.md`，未分配任何流量。
+
 ## 剩余两处路口的原始节点与长度下界
 
 ```powershell
