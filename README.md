@@ -318,3 +318,14 @@ CP46121尾端距边界最近8.16米，沿同一条A4物理源边继续8.63米才
 “没有经过环岛路段”与“没有到达环岛接入节点”分别检查。候选即使没有正长度环岛way，也可能在目标道路与环岛的真实共用节点开始或结束。本轮要求节点ID一致且在实际截取区间内，节点距官方端点、沿路距候选首尾均≤30米，分别保存遍历与接入证据。
 
 两年均在CP46833、56256、56708、7064及2024 CP16746/2025 CP97314新增同路径双端结构实验支持；加上上轮3条，固定13条样本中共8条获得双端实验支持。CP36803只补齐一端，其余4条无新增接入证据。原始候选和旧实验统计保持不变，正式采纳0条。报告 `docs/ring_contact_node_experiment.md`；图 `reports/ring_contact_node_evidence_2025.png`；独立产物 `data/processed/ring_contact_node_experiment_v1/`。完整回归119项通过，Ruff通过。
+
+## 剩余五条的截取缺口与精确来源位置
+
+```powershell
+.\.venv\Scripts\python.exe scripts/52_audit_remaining_endpoint_gaps.py
+.\.venv\Scripts\python.exe scripts/53_review_remaining_endpoint_gaps.py
+```
+
+CP17732沿同源边再2.12米可到A232原始共用节点；CP58197沿起点外侧同源边约1米可到行政区变更交点。只保存延续假设，未移动候选。扫描全原件1,936,066个way取得精确Maylands Way的5个way与B353的24个way：它们距对应官方端点最近约914/764米；CP36803尾端距最近A205编号物理几何约561米。这三项是来源位置差异，不自动认定改名、重编号或官方描述错误。
+
+报告 `docs/remaining_endpoint_gap_audit.md`；五条清单 `data/processed/remaining_endpoint_gap_audit_v1/team_five_link_review.csv`；图 `reports/remaining_endpoint_gaps_2025.png`。来源读回重放通过，完整回归122项通过，Ruff通过；正式规则、候选及旧接口统计未改。

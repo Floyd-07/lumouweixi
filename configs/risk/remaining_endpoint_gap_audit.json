@@ -1,0 +1,10 @@
+{
+  "years": [2024, 2025],
+  "count_point_ids": ["17732", "36803", "46211", "56694", "58197"],
+  "endpoint_distance_m": 30.0,
+  "exact_global_road_reference": "B353",
+  "exact_global_street_name": "Maylands Way",
+  "name_fields": ["name", "official_name", "alt_name", "name:en"],
+  "baseline_promotions": 0,
+  "actual_candidates_modified": 0
+}
