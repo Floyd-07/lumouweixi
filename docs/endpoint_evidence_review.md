@@ -57,4 +57,6 @@
 
 本地中文复核页：运行 `scripts/57_render_endpoint_review_page.py` 生成 `reports/endpoint_evidence_review.html`，可直接用浏览器打开。支持年份/阶段/未决类别/文字筛选、记录详情、候选见证ID及来源距离提示；不用网络和外部资源。页面是证据快照，来源变化后重新运行56、57生成。
 
+页面中的“当前几何/方向专项复核”是另一个只读补充区，不合并进以上17/8阶段统计。生成时会核验CP37103/A402、CP38364/A2043和CP92072/A117最新专项清单及逐方向AADF原件哈希；任何来源陈旧或产物被改写都会拒绝生成。该区表明A117七条反向候选未采纳、未赋AADF。Playwright在桌面与390像素视口复核年份切换、三行补充记录、旧阶段统计与0采纳状态；手机宽度下document宽度仍390、页面无横向溢出，控制台无错误/警告。截图 `output/playwright/endpoint-review-mobile.png`，记录 `reports/endpoint-review-followup-browser-verification.json`。
+
 验证：17项新增自动检查覆盖候选/年度身份、阶段单调性、同一候选配对、误采纳、陈旧汇总等；完整回归142项通过。Playwright实测中文页面筛选、空结果、候选见证、2024原ID、小屏390像素及1440像素显示；最终页面控制台无错误。浏览器检查记录 `reports/endpoint-review-browser-verification.json`，接口实测 `reports/endpoint-review-api-verification.json`。

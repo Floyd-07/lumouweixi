@@ -241,6 +241,8 @@ CP58197重建后的理论边界交点与边界距离约1.82e-11米，实验明�
 
 `scripts/63_audit_cp92072_aadf_directions.py`按来源清单校验CP92072伦敦计数点、年度AADF与分方向AADF原件SHA256，核对2020–2025的N/S行与年总流量，Parquet/CSV读回后差值≤2辆/日。Direction字母没有被映射到DfT端点顺序或路线way顺序，不生成交通量候选分配。结果与SHA256位于`data/processed/cp92072_aadf_direction_audit_v1/`，报告`docs/cp92072_aadf_direction_audit.md`。
 
+脚本57的静态本地HTML增加单独的最新专项摘要，渲染前核对`route_failure_followup_v1`与`cp92072_aadf_direction_audit_v1`的审计输入/输出哈希及6条年度记录身份。旧阶段统计保持独立并原样显示。浏览器复核摘要在`reports/endpoint-review-followup-browser-verification.json`，390px图在`output/playwright/endpoint-review-mobile.png`。
+
 56从8轮配置/审计和候选明细重构2024/2025各25条年度链路记录，来源清单登记78个输入文件的SHA256。逐条保留5类实验条件下同一合格候选双端支持的见证ID，按首次支持阶段互斥计数：每年原类型5条、扩大枚举新增2条、环岛遍历新增3条、真实接入节点新增5条、独立小端点调整新增2条；另8条待查（3条几何/方向、3条来源位置、2条端点定义/到达）。17条汇总只表示不同实验条件下的证据存在，不能用于统一规则准确率、正式采纳或暴露量覆盖；不跨候选拼接两端，也不合并年度不同计数点身份。
 
 `data/processed/endpoint_evidence_review_v1/`保存`review.json`、50行`team_review.csv`及输入输出版本审计。`GET /data/road-links/experiments/review`核对当前配置/上游版本、基线和来源，重新计算同候选证据及阶段汇总，与保存结果严格对照，缺失或陈旧返回503。原接口保持原统计；真实TestClient返回HTTP200，未重启现有服务。

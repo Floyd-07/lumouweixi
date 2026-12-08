@@ -159,3 +159,5 @@ CP37103、CP38364、CP92072两年共72条短环岛实验候选已完成原因分
 CP92072在500条上限中筛出的7条反向方向候选均保持未采纳。其共有28条物理路边，联合37条，平均两两Jaccard相似度0.867，主要表现为同一走廊的局部替代；全图、7条路线和原文坐标端点复核图与逐候选表已保存。报告 `cp92072_candidate_review.md`；完整通行仍未验证，AADF未赋值。
 
 DfT方向流量原件显示CP92072在2020–2025每年均有N/S两方向AADF；方向合计与年总量最多差1辆/日。只有2022为Counted，另5年为Estimated。官方元数据解释N/S为North/South，但未定义它们与DfT起终点坐标顺序或OSM way node顺序的映射，因此不据此选择任一反向候选或分配流量。报告 `cp92072_aadf_direction_audit.md`，原件哈希核验及逐年表保存在 `data/processed/cp92072_aadf_direction_audit_v1/`。
+
+本地中文复核页增加“当前几何/方向专项复核”独立区域，按年显示A402/A2043单向冲突、A117 500条搜索摘要、未采纳状态与2025 N/S AADF的方向映射限制。生成时自动核验最新补充表和原件SHA256；不并入旧17/8阶段数字。桌面及390px Playwright流程通过，无横向溢出、控制台错误或警告。页面 `reports/endpoint_evidence_review.html`；验证记录 `reports/endpoint-review-followup-browser-verification.json`；手机截图 `output/playwright/endpoint-review-mobile.png`。完整测试144项通过，新增页面生成器Ruff通过。

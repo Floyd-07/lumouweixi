@@ -277,6 +277,8 @@ CP37103（A402）与CP38364（A2043）两年各12条候选均过几何门槛，�
 
 A117分方向AADF核查：`.venv/Scripts/python.exe scripts/63_audit_cp92072_aadf_directions.py`；2020–2025每年都有N/S两方向流量，但源元数据未将方向码对应到DfT端点顺序或OSM单行way。报告`docs/cp92072_aadf_direction_audit.md`，未分配任何流量。
 
+中文端点复核页现还展示上述3条专项记录和CP92072方向AADF限制。重新生成时会校验最新补充清单和原件SHA256：`.venv/Scripts/python.exe scripts/57_render_endpoint_review_page.py`。Playwright桌面/390px验证结果见`reports/endpoint-review-followup-browser-verification.json`，页面截图见`output/playwright/endpoint-review-mobile.png`。
+
 ## 剩余两处路口的原始节点与长度下界
 
 ```powershell
