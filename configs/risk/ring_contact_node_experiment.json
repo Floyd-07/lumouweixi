@@ -1,0 +1,10 @@
+{
+  "years": [2024, 2025],
+  "endpoint_distance_m": 30.0,
+  "require_original_target_reference_contact": true,
+  "require_exact_raw_node_identity": true,
+  "require_same_candidate_pair": true,
+  "endpoint_semantics_finalized": false,
+  "baseline_promotions": 0,
+  "purpose": "Keep positive ring traversal and actual arrival at a ring entry node as separate experimental evidence"
+}

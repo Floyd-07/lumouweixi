@@ -307,3 +307,14 @@ CP46121尾端距边界最近8.16米，沿同一条A4物理源边继续8.63米才
 保持两年各13条、98个原候选及30米条件，核对首尾窗口实际源way与对应闭环环岛的重叠。每年3条（CP17024、6243、6783）有同一静态合格候选的双端结构实验支持；3条只新增一端支持；7条没有新增端点支持。附近环岛不自动算实际到达，街名和行政边界条件保持原义。
 
 报告 `docs/ring_path_endpoint_experiment.md`；明细与清单 `data/processed/ring_path_evidence_experiment_v1/`；四例图 `reports/ring_path_endpoint_evidence_2025.png`。196条原候选、784项端点及178项实际环岛源重叠检查已重放，完整回归116项通过。道路编号能否解释为环岛整体尚未冻结，正式采纳0条，旧接口统计未合并。
+
+## 环岛接入节点的实际到达
+
+```powershell
+.\.venv\Scripts\python.exe scripts/50_experiment_actual_ring_contact_nodes.py
+.\.venv\Scripts\python.exe scripts/51_verify_actual_ring_contact_nodes.py
+```
+
+“没有经过环岛路段”与“没有到达环岛接入节点”分别检查。候选即使没有正长度环岛way，也可能在目标道路与环岛的真实共用节点开始或结束。本轮要求节点ID一致且在实际截取区间内，节点距官方端点、沿路距候选首尾均≤30米，分别保存遍历与接入证据。
+
+两年均在CP46833、56256、56708、7064及2024 CP16746/2025 CP97314新增同路径双端结构实验支持；加上上轮3条，固定13条样本中共8条获得双端实验支持。CP36803只补齐一端，其余4条无新增接入证据。原始候选和旧实验统计保持不变，正式采纳0条。报告 `docs/ring_contact_node_experiment.md`；图 `reports/ring_contact_node_evidence_2025.png`；独立产物 `data/processed/ring_contact_node_experiment_v1/`。完整回归119项通过，Ruff通过。
