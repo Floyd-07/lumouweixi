@@ -1,0 +1,10 @@
+{
+  "years": [2024, 2025],
+  "count_point_ids": ["17732", "58197"],
+  "endpoint_distance_m": 30.0,
+  "maximum_adjustment_m": 3.0,
+  "numerical_geometry_tolerance_m": 0.000001,
+  "change_only_existing_terminal_source_interval": true,
+  "baseline_promotions": 0,
+  "official_endpoint_definition_finalized": false
+}

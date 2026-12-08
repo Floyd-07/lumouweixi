@@ -329,3 +329,14 @@ CP46121尾端距边界最近8.16米，沿同一条A4物理源边继续8.63米才
 CP17732沿同源边再2.12米可到A232原始共用节点；CP58197沿起点外侧同源边约1米可到行政区变更交点。只保存延续假设，未移动候选。扫描全原件1,936,066个way取得精确Maylands Way的5个way与B353的24个way：它们距对应官方端点最近约914/764米；CP36803尾端距最近A205编号物理几何约561米。这三项是来源位置差异，不自动认定改名、重编号或官方描述错误。
 
 报告 `docs/remaining_endpoint_gap_audit.md`；五条清单 `data/processed/remaining_endpoint_gap_audit_v1/team_five_link_review.csv`；图 `reports/remaining_endpoint_gaps_2025.png`。来源读回重放通过，完整回归122项通过，Ruff通过；正式规则、候选及旧接口统计未改。
+
+## 两处小截取缺口的独立调整实验
+
+```powershell
+.\.venv\Scripts\python.exe scripts/54_experiment_small_endpoint_adjustments.py
+.\.venv\Scripts\python.exe scripts/55_review_small_endpoint_adjustments.py
+```
+
+CP17732在同源边延长2.119422米到A232真实节点，CP58197起点向路径外侧延长0.999135米到行政边界交点；两年共4条独立实验候选通过原端点/计数点/长度条件、源边方向及支持范围内静态禁转检查，配合原环岛结构实验，两端证据在同一路径上成立。43条物理源边重新还原，原始转向节点段序列保持一致，仍不表示完整通行或正式端点定义已冻结。
+
+新增来源长度精确分入原有单元，没有新增单元或赋交通量。CP58197理论交点存在约1.82e-11米浮点接触差，实验单列1e-6米数值容差及原始距离，不改变旧正式跨界条件。报告 `docs/endpoint_adjustment_experiment.md`；四条实验清单 `data/processed/endpoint_adjustment_experiment_v1/team_adjustment_review.csv`；图 `reports/endpoint_adjustment_experiment_2025.png`。完整回归125项通过，Ruff通过；正式候选修改0、采纳0，旧接口统计未合并。
