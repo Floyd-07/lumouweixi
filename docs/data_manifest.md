@@ -224,3 +224,11 @@ CP17732的静态合格原候选结束于物理源边140.974106米，A232原始�
 CP17732增加2.119422米至A232原始节点14849404，新增长度落入现有单元s_85fafab67e8f1171fa437f93；CP58197起点外侧增加0.999135米至边界交点，新增长度落入s_cd4097cbef7aa219a2a04913。单元来源区间通过已验证单物理源边路径的单元端点里程恢复，再核对几何、长度及无间隙/重叠，未用整边比例或平面交叠估算；适用范围仅本次未吸收入路口的单源边segment路径。两年共6行来源长度记录，增量与路径延长守恒，没有新增单元或交通量赋值。
 
 CP58197重建后的理论边界交点与边界距离约1.82e-11米，实验明确以1e-6米数值容差识别接触，保存严格intersects=false及numerical_contact_only=true；没有将厘米/米级缺口纳入该容差，也未改旧正式条件。`data/processed/endpoint_adjustment_experiment_v1/`保存4条独立实验几何、86行有序来源区间、16项端点、完整原/新静态关系证据、43条重建轨迹、6行来源分配变化及输入输出SHA256。55重放8次正反限制检查和单候选配对，验证 `reports/endpoint-adjustment-verification.json`；报告 `docs/endpoint_adjustment_experiment.md`，图 `reports/endpoint_adjustment_experiment_2025.png`。正式候选修改0、采纳0，旧接口结果未合并。
+
+## 固定样本统一证据清单与展示
+
+56从8轮配置/审计和候选明细重构2024/2025各25条年度链路记录，来源清单登记78个输入文件的SHA256。逐条保留5类实验条件下同一合格候选双端支持的见证ID，按首次支持阶段互斥计数：每年原类型5条、扩大枚举新增2条、环岛遍历新增3条、真实接入节点新增5条、独立小端点调整新增2条；另8条待查（3条几何/方向、3条来源位置、2条端点定义/到达）。17条汇总只表示不同实验条件下的证据存在，不能用于统一规则准确率、正式采纳或暴露量覆盖；不跨候选拼接两端，也不合并年度不同计数点身份。
+
+`data/processed/endpoint_evidence_review_v1/`保存`review.json`、50行`team_review.csv`及输入输出版本审计。`GET /data/road-links/experiments/review`核对当前配置/上游版本、基线和来源，重新计算同候选证据及阶段汇总，与保存结果严格对照，缺失或陈旧返回503。原接口保持原统计；真实TestClient返回HTTP200，未重启现有服务。
+
+57在上述校验后生成无外部依赖的 `reports/endpoint_evidence_review.html`，嵌入证据版本、条件与原始文字，支持年份、阶段、未决类别、文字搜索和候选ID展开；这是本地快照，来源更新后重新生成。17项新增自动测试覆盖身份/重复、阶段包含关系、原候选关联、静态合格条件、误采纳、汇总陈旧等；Playwright桌面与390像素浏览器验证筛选、空结果、详情和年度原ID。报告 `docs/endpoint_evidence_review.md`；接口记录 `reports/endpoint-review-api-verification.json`；浏览器记录 `reports/endpoint-review-browser-verification.json`。候选正式修改0、采纳0，训练暴露量未就绪。

@@ -1,0 +1,9 @@
+{
+  "years": [2024, 2025],
+  "expected_review_links_per_year": 25,
+  "endpoint_distance_m": 30.0,
+  "support_stage_priority": ["original_typed_endpoints", "expanded_candidate_search", "ring_traversal", "ring_contact_node", "adjusted_terminal_interval"],
+  "scope": "fixed short-roundabout diagnostic sample; stages use different candidate sets and endpoint semantics",
+  "baseline_promotions": 0,
+  "training_exposure_ready": false
+}

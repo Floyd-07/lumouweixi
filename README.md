@@ -340,3 +340,14 @@ CP17732沿同源边再2.12米可到A232原始共用节点；CP58197沿起点外�
 CP17732在同源边延长2.119422米到A232真实节点，CP58197起点向路径外侧延长0.999135米到行政边界交点；两年共4条独立实验候选通过原端点/计数点/长度条件、源边方向及支持范围内静态禁转检查，配合原环岛结构实验，两端证据在同一路径上成立。43条物理源边重新还原，原始转向节点段序列保持一致，仍不表示完整通行或正式端点定义已冻结。
 
 新增来源长度精确分入原有单元，没有新增单元或赋交通量。CP58197理论交点存在约1.82e-11米浮点接触差，实验单列1e-6米数值容差及原始距离，不改变旧正式跨界条件。报告 `docs/endpoint_adjustment_experiment.md`；四条实验清单 `data/processed/endpoint_adjustment_experiment_v1/team_adjustment_review.csv`；图 `reports/endpoint_adjustment_experiment_2025.png`。完整回归125项通过，Ruff通过；正式候选修改0、采纳0，旧接口统计未合并。
+
+## 统一证据清单与中文复核页
+
+```powershell
+.\.venv\Scripts\python.exe scripts/56_build_endpoint_evidence_review.py
+.\.venv\Scripts\python.exe scripts/57_render_endpoint_review_page.py
+```
+
+直接用浏览器打开 `reports/endpoint_evidence_review.html`，按年份、阶段、未决类别或文字筛选，查看原始端点描述、阶段条件和同一路径的见证ID。两年共50条年度记录，每年25条中17条在不同实验条件下具备同路径双端证据：首次支持分别5/2/3/5/2条，另8条待查。各阶段候选或语义不同，不作为统一通过率或准确率，正式采纳0条。
+
+`GET /data/road-links/experiments/review`重新从真实候选构造上述清单，与来源哈希和保存汇总核对，陈旧或不一致返回503。真实TestClient验证HTTP200，未重启旧服务。说明 `docs/endpoint_evidence_review.md`；清单 `data/processed/endpoint_evidence_review_v1/team_review.csv`。完整回归142项、Ruff和桌面/小屏浏览器流程检查通过；页面为本地证据快照，来源变化后重新生成。

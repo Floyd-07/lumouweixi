@@ -6,6 +6,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 
 from server.boundary_quality import boundary_quality
+from server.endpoint_review import endpoint_review_quality
 
 app = FastAPI(title="路眸危析 API")
 
@@ -121,6 +122,15 @@ def boundary_endpoint_diagnostics():
         return boundary_quality(ROOT)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as error:
         raise HTTPException(status_code=503, detail="边界端点诊断尚不可用或证据版本不一致，请重新核查") from error
+
+
+@app.get("/data/road-links/experiments/review")
+def endpoint_evidence_review():
+    """Fixed diagnostic sample, with separate stage conditions and candidate witnesses."""
+    try:
+        return endpoint_review_quality(ROOT)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as error:
+        raise HTTPException(status_code=503, detail="端点复核清单尚不可用或证据版本已变化，请重新生成汇总") from error
 
 
 @app.get("/data/summary")
