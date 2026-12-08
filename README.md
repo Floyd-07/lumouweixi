@@ -255,6 +255,14 @@ CP37103（A402）与CP38364（A2043）两年各12条候选均过几何门槛，�
 
 报告 `docs/targeted_route_search_audit.md`；四例图 `reports/targeted_route_search_2025.png`；读回重放280条候选、5,898行源区间、97条原始节点链和12条相关限制关系通过。完整回归84项通过，Ruff通过。搜索完整性、静态检查未发现冲突和完整合法通行分别报告。
 
+## A402/A2043方向冲突的原始way复核
+
+```powershell
+.\.venv\Scripts\python.exe scripts/59_audit_direction_conflict_source_ways.py
+```
+
+固定PBF重放确认CP37103候选涉及两组`oneway=yes`、`ref=A402`的Goldhawk Road way，分别只能支持路径源顺序或反向；CP38364候选也串联了只能支持相反方向的`oneway=yes`、`ref=A2043` way。每组两种方向证据都出现于所有12条候选。此结论仅针对已枚举路径，候选上限外仍未排除。逐区间原始标签和逐way计数位于`data/processed/direction_conflict_source_audit_v1/`；报告`docs/direction_conflict_source_audit.md`。不调整正式路径或交通量。
+
 ## 剩余两处路口的原始节点与长度下界
 
 ```powershell

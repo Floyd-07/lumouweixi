@@ -231,6 +231,8 @@ CP58197重建后的理论边界交点与边界距离约1.82e-11米，实验明�
 
 `scripts/58_diagnose_geometry_direction_failures.py`把CP37103、CP38364、CP92072两年各12条短环岛实验候选，与逐候选方向、几何、原始节点轨迹、支持范围内静态转向和端点实际见证关联，独立输出`data/processed/geometry_direction_failure_diagnosis_v1/`。72条候选完成GeoParquet/Parquet读回和唯一ID核验；专项审计记录四项上游审计文件SHA256及三项输出SHA256。A402/A2043每年各12条几何通过但都为`neither_order`，A117各12条均未通过原长度门槛；坐标只用于端点距离对照。路径候选未更改、正式路径采纳0、端点规则变更0、完整转向合法性仍未验证。复核报告`docs/geometry_direction_failure_diagnosis.md`。
 
+`scripts/59_audit_direction_conflict_source_ways.py`进一步从原始固定PBF抽取相关237个way，将候选方向冲突逐段与原始标签精确对应。A402组38个有方向约束的way分别属于路径源顺序-only及反向-only两组；A2043组13个way也分属相反组。两组way均反复出现于12条候选，佐证路径方向冲突并非只在未编号连接边。原始标签、每段证据及输入输出哈希位于`data/processed/direction_conflict_source_audit_v1/`；详细报告`docs/direction_conflict_source_audit.md`。结论不外推到未枚举路径，正式路径不变。
+
 56从8轮配置/审计和候选明细重构2024/2025各25条年度链路记录，来源清单登记78个输入文件的SHA256。逐条保留5类实验条件下同一合格候选双端支持的见证ID，按首次支持阶段互斥计数：每年原类型5条、扩大枚举新增2条、环岛遍历新增3条、真实接入节点新增5条、独立小端点调整新增2条；另8条待查（3条几何/方向、3条来源位置、2条端点定义/到达）。17条汇总只表示不同实验条件下的证据存在，不能用于统一规则准确率、正式采纳或暴露量覆盖；不跨候选拼接两端，也不合并年度不同计数点身份。
 
 `data/processed/endpoint_evidence_review_v1/`保存`review.json`、50行`team_review.csv`及输入输出版本审计。`GET /data/road-links/experiments/review`核对当前配置/上游版本、基线和来源，重新计算同候选证据及阶段汇总，与保存结果严格对照，缺失或陈旧返回503。原接口保持原统计；真实TestClient返回HTTP200，未重启现有服务。
