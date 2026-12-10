@@ -1,6 +1,16 @@
-# 路眸危析：风险预测研发起步环境
+# 路眸危析 LuMou
 
-这个目录用于付一顺（付卿）的道路风险研发实验。已准备工具环境与第一份真实事故数据的读取练习，尚未完成模型训练或风险模型验证。
+路眸危析是团队面向道路风险预测、交通事件分析和证据组织的研发主仓库。当前代码以风险数据处理、道路单元构建、审计接口和可复现实验为主，后续按团队分工接入事件引擎、风险引擎、证据引擎、智能体和平台工作台。
+
+主仓库地址是 [Floyd-07/lumouweixi](https://github.com/Floyd-07/lumouweixi)。开发阶段继续使用公开仓库，所有成员应遵守数据、模型和凭据排除规则。
+
+## 团队分工
+
+- 吴义锋：事件引擎，负责检测跟踪、弱标定 BEV、EventNet 和 QualityGate。
+- 李谷涛：风险引擎，负责 STATS19、OSM、AADF 数据处理、EB-SPF、图模型和风险特征。
+- 付一顺：系统整合，负责 FastAPI、Vue3 工作台、任务队列、证据引擎、智能体、SUMO 集成和离线演示。
+
+分工依据团队路线文档，跨模块接口先通过文档和样例数据约定，再合并实现。
 
 ## 第一次使用
 
@@ -11,7 +21,7 @@
 
 编辑器已配置使用项目中的 `.venv`。不需要重新安装 Python，也不需要手动执行 PowerShell 环境激活脚本。
 
-## 目录约定
+## 目录与代码分区
 
 - `data/raw`：原始数据，保留下载原件。
 - `data/processed`：清洗和样本构造结果。
@@ -21,8 +31,37 @@
 - `models`：后续模型文件。
 - `requirements.in`：直接依赖清单。
 - `requirements.txt`：安装验证后保存的完整版本清单。
+- `server`：FastAPI 后端与数据质量接口。
+- `tests`：回归测试和接口测试。
+- `configs`：数据和实验配置。
+- `docs`：数据审计、决策记录和项目状态。
+- `web`、`algorithms`、`sim`：后续按团队分工扩展的平台、模型和仿真模块。
 
-真实数据、大模型、虚拟环境和本地凭据不提交到 Git。项目代码托管在 [Floyd-07/lumou-risk](https://github.com/Floyd-07/lumou-risk)。
+原始数据、处理数据、大模型权重、实验输出、虚拟环境和本机凭据不提交到 Git。对应路径已写入 `.gitignore`，共享数据通过团队数据母盘和清单管理。
+
+## 开发环境
+
+- Windows 11 + PowerShell，项目当前已在 Python 3.12.9 环境验证。
+- 使用项目根目录的 `.venv`，依赖版本见 `requirements.txt`。
+- 后续团队环境统一到 Python 3.11 后，需要重新安装依赖并完成回归测试。
+- 本地后端可用 `.\.venv\Scripts\python.exe -m uvicorn server.main:app --reload` 启动。
+
+## 测试与代码检查
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests
+.\.venv\Scripts\python.exe -m ruff check .
+```
+
+数据脚本默认读取本机数据目录，缺少原始数据时只运行不依赖数据文件的测试。实验结果和审计结论写入 `docs` 或 `reports`，并保留复现命令、输入版本和限制说明。
+
+## 提交与协作约定
+
+- 分支按 `wyf/*`、`lgt/*`、`fys/*` 或 `fix/*` 命名，功能完成后通过 Pull Request 合并到 `main`。
+- 提交信息使用简短动词开头，例如 `Add route quality audit` 或 `Fix boundary API validation`。
+- Pull Request 说明改动目的、影响范围、测试命令和未解决限制。涉及数据或模型时，同时记录来源、版本和哈希。
+- `main` 只接受 Pull Request，至少一名审阅者通过后才能合并；禁止强推、禁止直接删除分支保护。
+- 不同历史的本地工作线先建立对照分支和合并方案，经团队确认后再合并。当前 `wyf/codex` 暂不并入 `main`。
 
 ## 工具用途
 
