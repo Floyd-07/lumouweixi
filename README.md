@@ -22,7 +22,7 @@
 - `requirements.in`：直接依赖清单。
 - `requirements.txt`：安装验证后保存的完整版本清单。
 
-真实数据、大模型、虚拟环境和本地凭据不提交到 Git。代码已保存在本地 Git 提交中，尚未连接远程仓库。
+真实数据、大模型、虚拟环境和本地凭据不提交到 Git。项目代码托管在 [Floyd-07/lumou-risk](https://github.com/Floyd-07/lumou-risk)。
 
 ## 工具用途
 
