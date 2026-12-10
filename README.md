@@ -41,9 +41,8 @@
 
 ## 开发环境
 
-- Windows 11 + PowerShell，项目当前已在 Python 3.12.9 环境验证。
+- Windows 11 + PowerShell，项目当前已在 Python 3.12.9 环境验证；CI 使用 Python 3.12。
 - 使用项目根目录的 `.venv`，依赖版本见 `requirements.txt`。
-- 后续团队环境统一到 Python 3.11 后，需要重新安装依赖并完成回归测试。
 - 本地后端可用 `.\.venv\Scripts\python.exe -m uvicorn server.main:app --reload` 启动。
 
 ## 测试与代码检查
@@ -75,15 +74,6 @@
 - pytest、Ruff：检查功能与代码问题。
 - Node.js、npm：后续前端开发。
 
-## 已安装的 Codex skills
-
-- `jupyter-notebook`：协助建立清晰、可复现的实验笔记本。
-- `playwright`：协助检查网页交互和浏览器流程。
-- `security-best-practices`：在明确请求时检查 Python 或前端代码的安全问题。
-- `screenshot`：在请求截图或需要界面核查时提供截图流程。
-
-这些 skills 位于用户的 Codex skills 目录，会在下一轮对话中可用；它们不是 Python 软件包。
-
 ## 下一步
 
 当前已进入真实项目的数据审计阶段，进度以 `docs/project_status.md` 为准。`docs/01_first_data.md` 保留作入门练习；现有道路单元、多年事故、边界和交通量产物的复现命令见下方。先核验更早事故与预报可得时间，再确定训练样本和时间切分。
@@ -112,7 +102,7 @@
 
 报告在 `docs/road_graph_audit_2025.md`。30米内道路几何覆盖98.95%，尚不代表完成最终道路单元匹配；候选搜索半径、第二近距离的50米截断与路口歧义都保留在诊断结果中。
 
-练习与当前原型继续使用已验证的 Python 3.12.9 环境。团队 Python 3.11 环境尚待另建并重验；当前 requirements.txt 仅锁定 3.12 环境，不声称已验证跨版本兼容。
+当前原型使用已验证的 Python 3.12.9 环境，GitHub Actions 使用 Python 3.12；`requirements.txt` 按该版本锁定。
 
 ## 道路单元与事故匹配初版
 
